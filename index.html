@@ -208,9 +208,29 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             *, *::before, *::after { animation: none !important; transition: none !important; }
             .anime .carte { opacity: 1; }
         }
+    
+        /* Baguette magique pendant les chargements */
+        html.charge::after { content:'🪄'; position:fixed; right:18px; bottom:18px; z-index:9999; font-size:2.6rem; pointer-events:none; animation:baguette .7s ease-in-out infinite alternate; filter:drop-shadow(0 0 12px #e0662f); }
+        @keyframes baguette { from { transform:rotate(-25deg); } to { transform:rotate(25deg) translateY(-8px); } }
     </style>
 </head>
 <body>
+    <script>
+    // Affiche la baguette tant qu'une demande est en cours (sauf l'actualisation discrète du chat)
+    (function () {
+        var envoyer = window.fetch, n = 0;
+        window.fetch = function (url, o) {
+            var p = envoyer.apply(this, arguments);
+            if (o && String(o.body).indexOf('action=chat') === 0) return p;
+            n++;
+            document.documentElement.classList.add('charge');
+            function fin() { if (!--n) document.documentElement.classList.remove('charge'); }
+            p.then(fin, fin);
+            return p;
+        };
+    })();
+    </script>
+
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMTZHZKR"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
@@ -231,6 +251,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         <div class="actions">
             <a class="bouton principal" href="form.html">Poser ma question gratuite</a>
             <a class="bouton" href="carte.html">Tirer ma carte du jour</a>
+            <a class="bouton" href="espace.html">Mon espace personnel</a>
         </div>
 
         <div id="postit" aria-live="polite">S'il y a des infos, elles apparaîtront ici. Chargement en cours...</div>
@@ -275,7 +296,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
             <h2 class="titre">Comment ça se passe ?</h2>
             <ol class="etapes">
-                <li><div><strong>Vous posez votre question</strong><span>Avec le formulaire du site, c'est le seul moyen de me la transmettre.</span></div></li>
+                <li><div><strong>Vous posez votre question</strong><span>Avec le formulaire du site, ou depuis votre espace personnel.</span></div></li>
                 <li><div><strong>Je tire les cartes</strong><span>Une lecture intuitive et personnelle, loin des interprétations figées.</span></div></li>
                 <li><div><strong>Vous recevez votre réponse</strong><span>Par e-mail, ou sur le site avec votre code et votre ID. Le don est libre, sans aucune obligation.</span></div></li>
             </ol>
