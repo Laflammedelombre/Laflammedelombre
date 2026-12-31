@@ -1,178 +1,315 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
 })(window,document,'script','dataLayer','GTM-PMTZHZKR');</script>
-<meta charset="UTF-8">
+    <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tirez votre carte du jour sur La Flamme de l'Ombre.">
+    <meta name="theme-color" content="#0b0709">
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔮</text></svg>">
+
     <title>Carte du jour - La Flamme de l'Ombre</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
     <style>
+        :root {
+            --nuit: #0b0709;
+            --prune: #1c0f17;
+            --or: #d9ae62;
+            --or-clair: #f6dca6;
+            --braise: #e0662f;
+            --ivoire: #f3eadb;
+            --brume: #b6a79c;
+        }
+        * { box-sizing: border-box; }
+        html { background: var(--nuit); }
         body {
-            background-color: black;
-            color: white;
-            font-family: Arial, sans-serif;
-            text-align: center;
             margin: 0;
-            padding: 20px; /* Ajout d'un padding général pour l'espacement */
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            /* Retire le 100vh et le justify-content pour que la page puisse défiler si nécessaire */
             min-height: 100vh;
-        }
-        h1 {
-            font-size: 3em;
-            margin-bottom: 20px;
-            color: white;
-        }
-        p {
-            font-size: 1.2em;
-        }
-        /* Styles de la navigation */
-        nav ul {
-            list-style-type: none; 
-            padding: 0; 
-            margin: 20px 0;
-            display: flex; 
-            flex-wrap: wrap; 
-            justify-content: center; 
-        }
-        nav ul li {
-            margin: 10px 15px; 
-        }
-        nav ul li a, .nav-current {
-            color: white; 
-            text-decoration: none; 
-            font-weight: bold; 
-        }
-        nav ul li a:hover {
-            text-decoration: underline; 
-        }
-        .nav-current {
-            color: #AAAAAA; /* Gris pour la page active */
-            cursor: default;
+            color: var(--ivoire);
+            font-family: Inter, Arial, sans-serif;
+            line-height: 1.6;
+            text-align: center;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse 90% 55% at 50% 0%, rgba(224,102,47,.20), transparent 70%),
+                radial-gradient(ellipse 70% 50% at 100% 70%, rgba(110,35,80,.28), transparent 70%),
+                var(--nuit);
         }
 
-        /* Styles de la carte */
-        .card {
-            width: 300px;
-            height: 450px;
-            perspective: 1000px;
-            margin: 20px auto;
+        /* Braises qui montent */
+        .braises { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .braises span {
+            position: absolute; bottom: -10px;
+            width: 4px; height: 4px; border-radius: 50%;
+            background: var(--or-clair);
+            box-shadow: 0 0 10px 3px rgba(224,102,47,.8);
+            opacity: 0;
+            animation: monter 14s linear infinite;
         }
-        .inner-card {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 3s ease-in-out;
+        .braises span:nth-child(1) { left: 8%;  animation-delay: 0s; }
+        .braises span:nth-child(2) { left: 22%; animation-delay: 5s;  animation-duration: 18s; }
+        .braises span:nth-child(3) { left: 37%; animation-delay: 9s;  animation-duration: 12s; }
+        .braises span:nth-child(4) { left: 55%; animation-delay: 2s;  animation-duration: 16s; }
+        .braises span:nth-child(5) { left: 68%; animation-delay: 11s; }
+        .braises span:nth-child(6) { left: 81%; animation-delay: 6s;  animation-duration: 20s; }
+        .braises span:nth-child(7) { left: 93%; animation-delay: 3s;  animation-duration: 13s; }
+        @keyframes monter {
+            0%   { transform: translate(0, 0); opacity: 0; }
+            10%  { opacity: .9; }
+            50%  { transform: translate(24px, -55vh); }
+            100% { transform: translate(-12px, -110vh); opacity: 0; }
         }
-        .clicked {
-            animation: spinCard 3s ease-in-out forwards;
+
+        .page { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+        /* En-tête */
+        header { padding: 28px 0 8px; }
+        .flamme { font-size: 2.2rem; display: inline-block; animation: vaciller 2.8s ease-in-out infinite; filter: drop-shadow(0 0 16px var(--braise)); }
+        @keyframes vaciller {
+            0%,100% { transform: scale(1) rotate(-2deg); }
+            40%     { transform: scale(1.08) rotate(2deg); }
+            70%     { transform: scale(.96) rotate(-1deg); }
         }
-        @keyframes spinCard {
-            0% { transform: rotateY(0deg); }
-            80% { transform: rotateY(1080deg); } /* Tourne la carte 3 fois */
-            100% { transform: rotateY(180deg); } /* La carte s'arrête et révèle le côté */
+        h1 {
+            margin: 8px 0;
+            font-family: "Cinzel Decorative", Georgia, serif;
+            font-size: clamp(2.1rem, 7.5vw, 4.2rem);
+            line-height: 1.15;
+            color: var(--or);
+            background: linear-gradient(180deg, #fff0cc, var(--or) 55%, #a9713a);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .face {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            backface-visibility: hidden;
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
+        .sous-titre {
+            margin: 0; font-family: "Cormorant Garamond", Georgia, serif;
+            font-style: italic; font-size: clamp(1.25rem, 4vw, 1.6rem); color: var(--brume);
         }
-        .front {
-            background-image: url('images/Byj.jpg'); /* Dos de la carte */
+
+        /* Boutons */
+        .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 28px 0 8px; }
+        .bouton {
+            padding: 14px 28px; border-radius: 99px;
+            font-weight: 600; text-decoration: none;
+            border: 1px solid var(--or); color: var(--or-clair);
+            transition: transform .25s, box-shadow .25s;
         }
-        .back {
-            transform: rotateY(180deg);
+        .bouton.principal { background: linear-gradient(135deg, var(--or-clair), var(--or) 50%, var(--braise)); color: #23110a; border-color: transparent; }
+        .bouton:hover, .bouton:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(224,102,47,.4); }
+
+        /* Message dynamique */
+        #postit {
+            max-width: 440px; margin: 34px auto; padding: 18px 24px;
+            background: rgba(243,234,219,.06);
+            border: 1px solid rgba(217,174,98,.35); border-radius: 16px;
+            box-shadow: 0 0 40px rgba(224,102,47,.14);
+            backdrop-filter: blur(6px);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 1.3rem; font-weight: 600; line-height: 1.4;
+            white-space: pre-line; overflow-wrap: anywhere;
         }
-        
-        /* Styles des boutons/messages */
-        button {
-            background-color: #444;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            font-size: 1.2em;
-            cursor: pointer;
-            margin-top: 20px;
-            border-radius: 5px;
+        #postit::before {
+            content: "✦ Le mot du moment ✦"; display: block; margin-bottom: 6px;
+            font-family: Inter, Arial, sans-serif; font-size: .7rem;
+            letter-spacing: .18em; text-transform: uppercase; color: var(--or);
         }
-        button:disabled {
-            background-color: #666;
+
+        /* Cartes */
+        .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 48px 0; }
+        .carte {
+            display: block; padding: 30px 22px; border-radius: 18px;
+            background: linear-gradient(160deg, var(--prune), rgba(11,7,9,.9));
+            border: 1px solid rgba(217,174,98,.28);
+            color: var(--ivoire); text-decoration: none;
+            transition: transform .35s, border-color .35s, box-shadow .35s;
         }
-        #message, #consult-msg {
-            display: none;
-            margin-top: 20px;
-            font-size: 1.2em;
-            color: white;
-            max-width: 600px;
+        .carte:hover, .carte:focus-visible {
+            transform: translateY(-8px) rotate(-1deg);
+            border-color: var(--or); box-shadow: 0 18px 40px rgba(224,102,47,.25);
         }
-        #cta-btn {
-            background-color: #444;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            font-size: 1.2em;
-            margin-top: 20px;
-            text-decoration: none;
-            display: none; 
-            border-radius: 5px;
+
+        footer { padding: 24px 0 36px; font-size: .8rem; color: var(--brume); border-top: 1px solid rgba(217,174,98,.18); }
+
+
+        /* ===== Ambiance ===== */
+        body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+            background: radial-gradient(circle 280px at var(--x,50%) var(--y,20%), rgba(255,170,80,.11), transparent 70%); }
+        .etoiles { position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+            background-image: radial-gradient(1px 1px at 20px 30px,#f6dca6,transparent), radial-gradient(1px 1px at 130px 90px,#fff,transparent), radial-gradient(1.5px 1.5px at 80px 170px,#d9ae62,transparent);
+            background-size: 190px 230px, 270px 310px, 230px 290px; animation: scintiller 5s ease-in-out infinite alternate; }
+        @keyframes scintiller { from { opacity:.2; } to { opacity:.6; } }
+
+        header { padding: 44px 0 0; }
+        .ornement { color: var(--or); letter-spacing:.6em; font-size:.9rem; margin:0 0 6px; }
+        h1 { filter: drop-shadow(0 0 26px rgba(224,102,47,.35)); text-wrap: balance; }
+        .accroche { max-width:480px; margin:18px auto 0; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.35rem; line-height:1.45; }
+
+        /* ===== Bougies ===== */
+        .autel { display:flex; justify-content:center; align-items:flex-end; gap:22px; height:96px; margin-top:8px; }
+        .bougie { position:relative; width:16px; height:46px; border-radius:4px 4px 2px 2px;
+            background:linear-gradient(90deg,#9c8566,#f3eadb 45%,#8d765a); box-shadow:0 0 30px 6px rgba(224,102,47,.18); }
+        .bougie:nth-child(2) { height:64px; width:19px; }
+        .bougie::before { content:""; position:absolute; left:50%; bottom:100%; width:12px; height:24px; margin:0 0 2px -6px;
+            border-radius:50% 50% 45% 45% / 65% 65% 35% 35%; transform-origin:50% 100%;
+            background:radial-gradient(ellipse at 50% 75%,#fff 0 18%,#ffd27a 40%,#e0662f 75%,transparent);
+            box-shadow:0 0 26px 10px rgba(255,150,60,.35); animation:flamber 1.7s ease-in-out infinite alternate; }
+        .bougie:nth-child(2)::before { animation-duration:2.3s; }
+        .bougie:nth-child(3)::before { animation-duration:1.4s; }
+        @keyframes flamber { 0% { transform:scale(1,1) rotate(-3deg); } 50% { transform:scale(.9,1.15) rotate(2deg); } 100% { transform:scale(1.05,.95) rotate(-1deg); } }
+
+        h2.titre { font-family:"Cinzel Decorative",Georgia,serif; color:var(--or-clair); font-size:clamp(1.35rem,5vw,2rem); margin:60px 0 4px; line-height:1.3; }
+        .note { margin:0 0 24px; color:var(--brume); font-size:.95rem; }
+
+        /* ===== Cartes façon tarot ===== */
+        .cartes { grid-template-columns:repeat(3,1fr); max-width:700px; margin:0 auto; perspective:1000px; }
+        .carte { position:relative; aspect-ratio:2/3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+            padding:22px 14px; border-radius:16px; overflow:hidden; border-color:rgba(217,174,98,.6);
+            box-shadow:0 14px 30px rgba(0,0,0,.5), inset 0 0 40px rgba(224,102,47,.08); }
+        .carte::before { content:""; position:absolute; inset:8px; border:1px solid rgba(217,174,98,.35); border-radius:10px; }
+        .carte::after { content:""; position:absolute; top:-60%; left:-90%; width:50%; height:220%; transform:rotate(20deg);
+            background:linear-gradient(90deg,transparent,rgba(255,235,190,.18),transparent); transition:left .7s; }
+        .carte:hover::after, .carte:focus-visible::after { left:140%; }
+        .carte:active { transform:scale(.96); }
+        .carte svg { width:46%; max-width:92px; height:auto; fill:none; stroke:var(--or); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 8px rgba(224,102,47,.6)); }
+        .carte h3 { margin:0; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.4rem; line-height:1.15; color:var(--or-clair); }
+        .carte small { color:var(--brume); font-size:.78rem; line-height:1.4; }
+        .anime .carte { opacity:0; }
+        .anime .carte.vue { animation:tirer .8s ease backwards; opacity:1; }
+        @keyframes tirer { from { opacity:0; transform:translateY(50px) rotateY(90deg); } }
+
+        /* ===== Confiance ===== */
+        .etapes { list-style:none; padding:0; margin:24px auto 56px; max-width:520px; text-align:left; counter-reset:n; }
+        .etapes li { counter-increment:n; display:flex; gap:16px; padding:16px 0; border-bottom:1px solid rgba(217,174,98,.18); }
+        .etapes li::before { content:counter(n); flex:none; width:38px; height:38px; border:1px solid var(--or); border-radius:50%; display:grid; place-items:center; color:var(--or-clair); font-family:"Cormorant Garamond",Georgia,serif; font-size:1.3rem; }
+        .etapes strong { display:block; color:var(--or-clair); }
+        .etapes span { color:var(--brume); font-size:.93rem; }
+
+        @media (max-width:600px) {
+            .page { padding:0 14px; }
+            .actions { flex-direction:column; max-width:320px; margin-left:auto; margin-right:auto; }
+            .cartes { grid-template-columns:repeat(2,1fr); gap:12px; }
+            .carte { padding:16px 10px; gap:8px; }
+            .carte h3 { font-size:1.2rem; }
         }
-        #cta-btn:hover {
-            background-color: #666;
+
+        /* ===== Page À propos ===== */
+        .menu { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; padding:16px 0 0; }
+        .menu a { padding:7px 13px; border-radius:99px; border:1px solid rgba(217,174,98,.28); font-size:.85rem; color:var(--brume); text-decoration:none; }
+        .menu a:hover, .menu a:focus-visible, .menu a[aria-current] { color:var(--or-clair); border-color:var(--or); background:rgba(217,174,98,.12); }
+        .portrait { max-width:400px; margin:32px auto; padding:8px; border:1px solid rgba(217,174,98,.5); border-radius:220px 220px 20px 20px; box-shadow:0 0 70px rgba(224,102,47,.25); }
+        .portrait img { display:block; width:100%; height:auto; border-radius:212px 212px 14px 14px; }
+        .bloc { max-width:660px; margin:22px auto; padding:26px 24px; text-align:left; background:linear-gradient(160deg,rgba(28,15,23,.92),rgba(11,7,9,.85)); border:1px solid rgba(217,174,98,.3); border-radius:18px; }
+        .bloc h2 { margin:0 0 12px; text-align:center; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.65rem; line-height:1.25; color:var(--or-clair); }
+        .bloc h3 { margin:22px 0 8px; font-size:1rem; color:var(--or); }
+        .bloc p { margin:10px 0 0; }
+        .bloc strong { color:var(--or-clair); }
+        .intro { max-width:620px; margin:0 auto 22px; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.4rem; line-height:1.45; }
+
+        /* ===== Page Carte du jour ===== */
+        .tapis { position:relative; width:min(300px,76vw); aspect-ratio:2/3; margin:30px auto; perspective:1200px; }
+        .tapis::before { content:""; position:absolute; pointer-events:none; inset:-18%; border-radius:50%; background:radial-gradient(closest-side,rgba(232,150,60,.38),transparent); animation:respirer 4s ease-in-out infinite alternate; }
+        .tapis.revelee::before { inset:-34%; }
+        @keyframes respirer { from { opacity:.45; transform:scale(.92); } to { opacity:1; transform:scale(1.06); } }
+        #carte-tiree { position:absolute; inset:0; width:100%; padding:0; border:0; background:none; cursor:pointer; transform-style:preserve-3d; transition:transform 2.6s cubic-bezier(.3,.1,.2,1); }
+        #carte-tiree:disabled { cursor:default; }
+        .revelee #carte-tiree { transform:rotateY(900deg); }
+        .face { position:absolute; inset:0; border-radius:16px; border:1px solid var(--or); backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:0 20px 45px rgba(0,0,0,.6); background-position:center; background-size:contain; background-repeat:no-repeat; background-color:var(--prune); }
+        .dos { background-image:url('images/Byj.jpg'), linear-gradient(160deg,#2a1420,#0b0709); background-size:contain, cover; }
+        .devant { transform:rotateY(180deg); }
+        #tirage { min-height:40px; }
+        #message { max-width:560px; margin:0 auto; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.55rem; font-style:italic; line-height:1.45; }
+        .apres { animation:apparaitre 1s ease both; }
+        @keyframes apparaitre { from { opacity:0; transform:translateY(16px); } }
+        button.bouton { font:600 1rem Inter,Arial,sans-serif; cursor:pointer; }
+        [hidden] { display:none !important; }
+        html { overflow-x:hidden; }
+        .page { overflow-x:clip; }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .anime .carte { opacity: 1; }
         }
-        #attention-msg-small {
-            display: none;
-            font-size: 0.9em;
-            margin-top: 10px;
-            color: #ccc;
-        }
-        
     </style>
 </head>
 <body>
-        <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMTZHZKR"
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMTZHZKR"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<nav>
-        <ul>
-            <li><a href="index.html">Accueil</a></li>
-            <li><a href="about.html">À propos</a></li>
-            <li><a href="form.html">Formulaire de Question (Gratuit)</a></li> 
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="avis.html">Avis</a></li>
-            <li><span class="nav-current">Carte du jour</span></li> </ul>
-    </nav>
-    
-    <h1>La carte du jour</h1>
 
-    <p id="warning-msg" style="color: white; font-size: 1.2em; margin-top: 20px;">Attention : Il est important de ne tirer qu'une seule carte par jour, sinon cela pourrait perdre de son sens.</p>
-
-    <div class="card">
-        <div class="inner-card" id="flip-card">
-            <div class="face front"></div>
-            <div class="face back"></div>
-        </div>
+    <div class="etoiles" aria-hidden="true"></div>
+    <div class="braises" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
 
-    <button id="reveal-btn">Révéler la carte du jour</button>
+    <div class="page">
+        <nav class="menu" aria-label="Menu principal">
+            <a href="index.html">Accueil</a>
+            <a href="about.html">À propos</a>
+            <a href="form.html">Question gratuite</a>
+            <a href="carte.html" aria-current="page">Carte du jour</a>
+            <a href="Suivi.html">Suivi</a>
+            <a href="avis.html">Avis</a>
+            <a href="contact.html">Contact</a>
+        </nav>
 
-    <p id="message"></p>
-    <p id="consult-msg" style="display: none;">Pour approfondir cette lecture, n'hésitez pas à poser une question via le formulaire gratuit.</p>
-    
-    <a href="form.html" id="cta-btn">Accéder au Formulaire (Gratuit)</a>
-    
+        <header>
+            <p class="ornement" aria-hidden="true">✦ ☾ ✦</p>
+            <h1>La carte du jour</h1>
+        </header>
+
+        <main>
+            <p class="note" style="max-width:460px;margin:16px auto 0">Attention : Il est important de ne tirer qu'une seule carte par jour, sinon cela pourrait perdre de son sens.</p>
+
+            <div class="tapis" id="tapis">
+                <button type="button" id="carte-tiree" aria-label="Révéler la carte du jour">
+                    <span class="face dos"></span>
+                    <span class="face devant" id="devant"></span>
+                </button>
+            </div>
+
+            <div id="tirage" aria-live="polite">
+                <button type="button" class="bouton principal" id="reveler">Révéler la carte du jour</button>
+                <p id="message" hidden></p>
+            </div>
+
+            <div id="suite" hidden>
+                <p class="note" style="margin-top:28px">Pour approfondir cette lecture, n'hésitez pas à poser une question via le formulaire gratuit.</p>
+                <div class="actions"><a class="bouton principal" href="form.html">Accéder au Formulaire (Gratuit)</a></div>
+            </div>
+        </main>
+
+        <footer style="margin-top:44px">© <span id="annee">2026</span> La Flamme de l'Ombre. Tous droits réservés.</footer>
+    </div>
+
+    <script>document.getElementById('annee').textContent = new Date().getFullYear();</script>
     <script>
-        // Définition des cartes
+    (function () {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        addEventListener('pointermove', function (e) {
+            document.body.style.setProperty('--x', e.clientX + 'px');
+            document.body.style.setProperty('--y', e.clientY + 'px');
+        }, { passive: true });
+        if (!('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('anime');
+        const vues = new IntersectionObserver(function (entrees) {
+            entrees.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+                e.target.style.animationDelay = (i * 0.12) + 's';
+                e.target.classList.add('vue');
+                vues.unobserve(e.target);
+            });
+        });
+        document.querySelectorAll('.carte').forEach(function (c) { vues.observe(c); });
+    })();
+    </script>
+<script>
+    (function () {
         var cards = [
             { img: 'images/cartes/1.jpeg', text: "Aujourd'hui, ouvrez-vous aux autres. La clé est dans les mots que vous choisissez." },
             { img: 'images/cartes/2.jpeg', text: "Affrontez vos peurs avec courage. Une discussion difficile peut mener à la lumière." },
@@ -253,28 +390,55 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             { img: 'images/cartes/77.jpeg', text: "L'habitude est rassurante, mais le changement vous apportera de nouvelles opportunités." }
         ];
 
-        document.getElementById('reveal-btn').addEventListener('click', function() {
-            var card = document.getElementById('flip-card');
-            var backFace = document.querySelector('.back');
+        const tapis = document.getElementById('tapis');
+        const carte = document.getElementById('carte-tiree');
+        const bouton = document.getElementById('reveler');
+        const message = document.getElementById('message');
+        const suite = document.getElementById('suite');
+        const doux = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const jour = new Date().toLocaleDateString('fr-FR');
 
-            // Choisir une carte aléatoire
-            var randomCard = cards[Math.floor(Math.random() * cards.length)];
-            backFace.style.backgroundImage = 'url(' + randomCard.img + ')';
+        // Une seule carte par jour : on la retient sur l'appareil du visiteur
+        let dejaTiree = null;
+        try {
+            const memo = JSON.parse(localStorage.getItem('carteDuJour'));
+            if (memo && memo.jour === jour && cards[memo.index]) dejaTiree = memo.index;
+        } catch (e) {}
 
-            // Déclencher l'animation de flip
-            card.classList.add('clicked');
-            this.disabled = true;
+        function reveler() {
+            carte.disabled = true;
+            bouton.hidden = true;
+            let index = dejaTiree;
+            if (index === null) {
+                index = Math.floor(Math.random() * cards.length);
+                try { localStorage.setItem('carteDuJour', JSON.stringify({ jour: jour, index: index })); } catch (e) {}
+            }
+            const choisie = cards[index];
+            const image = new Image();
+            let fait = false;
+            function retourner() {
+                if (fait) return;
+                fait = true;
+                document.getElementById('devant').style.backgroundImage = 'url("' + choisie.img + '")';
+                tapis.classList.add('revelee');
+                setTimeout(function () {
+                    message.textContent = choisie.text;
+                    message.hidden = false;
+                    message.classList.add('apres');
+                    suite.hidden = false;
+                    suite.classList.add('apres');
+                    carte.setAttribute('aria-label', 'Votre carte du jour');
+                }, doux ? 0 : 2600);
+            }
+            image.onload = image.onerror = retourner;
+            image.src = choisie.img;
+            setTimeout(retourner, 1500);
+        }
 
-            setTimeout(function() {
-                // Afficher le texte associé à la carte
-                document.getElementById('message').textContent = randomCard.text;
-                document.getElementById('message').style.display = 'block';
-                
-                // Afficher le message de consultation et le bouton CTA
-                document.getElementById('consult-msg').style.display = 'block';
-                document.getElementById('cta-btn').style.display = 'inline-block';
-            }, 3000); // Durée de l'animation (3 secondes)
-        });
+        carte.addEventListener('click', reveler);
+        bouton.addEventListener('click', reveler);
+        if (dejaTiree !== null) reveler();
+    })();
     </script>
 </body>
 </html>
