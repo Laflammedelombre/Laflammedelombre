@@ -8,187 +8,316 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-PMTZHZKR');</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
+    <meta name="description" content="La Flamme de l'Ombre : posez votre question gratuitement et tirez la carte du jour avec Jimmy, cartomancien et créateur.">
+    <meta name="theme-color" content="#0b0709">
+
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔮</text></svg>">
-    
+
     <title>La Flamme de l'Ombre</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
     <style>
-        body {
-            background-color: black; /* Fond noir */
-            color: white; /* Texte en blanc */
-            font-family: Arial, sans-serif; /* Police par défaut */
-            margin: 0;
-            padding: 0;
-            text-align: center; /* Centrer le texte */
+        :root {
+            --nuit: #0b0709;
+            --prune: #1c0f17;
+            --or: #d9ae62;
+            --or-clair: #f6dca6;
+            --braise: #e0662f;
+            --ivoire: #f3eadb;
+            --brume: #b6a79c;
         }
-        header {
-            padding: 20px;
+        * { box-sizing: border-box; }
+        html { background: var(--nuit); }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            color: var(--ivoire);
+            font-family: Inter, Arial, sans-serif;
+            line-height: 1.6;
+            text-align: center;
+            overflow-x: hidden;
+            background:
+                radial-gradient(ellipse 90% 55% at 50% 0%, rgba(224,102,47,.20), transparent 70%),
+                radial-gradient(ellipse 70% 50% at 100% 70%, rgba(110,35,80,.28), transparent 70%),
+                var(--nuit);
+        }
+
+        /* Braises qui montent */
+        .braises { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .braises span {
+            position: absolute; bottom: -10px;
+            width: 4px; height: 4px; border-radius: 50%;
+            background: var(--or-clair);
+            box-shadow: 0 0 10px 3px rgba(224,102,47,.8);
+            opacity: 0;
+            animation: monter 14s linear infinite;
+        }
+        .braises span:nth-child(1) { left: 8%;  animation-delay: 0s; }
+        .braises span:nth-child(2) { left: 22%; animation-delay: 5s;  animation-duration: 18s; }
+        .braises span:nth-child(3) { left: 37%; animation-delay: 9s;  animation-duration: 12s; }
+        .braises span:nth-child(4) { left: 55%; animation-delay: 2s;  animation-duration: 16s; }
+        .braises span:nth-child(5) { left: 68%; animation-delay: 11s; }
+        .braises span:nth-child(6) { left: 81%; animation-delay: 6s;  animation-duration: 20s; }
+        .braises span:nth-child(7) { left: 93%; animation-delay: 3s;  animation-duration: 13s; }
+        @keyframes monter {
+            0%   { transform: translate(0, 0); opacity: 0; }
+            10%  { opacity: .9; }
+            50%  { transform: translate(24px, -55vh); }
+            100% { transform: translate(-12px, -110vh); opacity: 0; }
+        }
+
+        .page { position: relative; z-index: 1; max-width: 920px; margin: 0 auto; padding: 0 20px; }
+
+        /* En-tête */
+        header { padding: 28px 0 8px; }
+        .flamme { font-size: 2.2rem; display: inline-block; animation: vaciller 2.8s ease-in-out infinite; filter: drop-shadow(0 0 16px var(--braise)); }
+        @keyframes vaciller {
+            0%,100% { transform: scale(1) rotate(-2deg); }
+            40%     { transform: scale(1.08) rotate(2deg); }
+            70%     { transform: scale(.96) rotate(-1deg); }
         }
         h1 {
-            font-size: 3em; /* Taille du titre */
-            margin: 0.2em 0; /* Réduit les marges autour du titre */
+            margin: 8px 0;
+            font-family: "Cinzel Decorative", Georgia, serif;
+            font-size: clamp(2.1rem, 7.5vw, 4.2rem);
+            line-height: 1.15;
+            color: var(--or);
+            background: linear-gradient(180deg, #fff0cc, var(--or) 55%, #a9713a);
+            -webkit-background-clip: text; background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        p {
-            font-size: 1.5em; /* Texte sous le titre */
-            margin-top: 10px;
+        .sous-titre {
+            margin: 0; font-family: "Cormorant Garamond", Georgia, serif;
+            font-style: italic; font-size: clamp(1.25rem, 4vw, 1.6rem); color: var(--brume);
         }
-        nav ul {
-            list-style-type: none; /* Enlève les puces des listes */
-            padding: 0;
-            margin: 20px 0;
-            display: flex;
-            flex-wrap: wrap; /* Permet aux liens de se répartir sur plusieurs lignes si nécessaire */
-            justify-content: center; /* Centre les liens */
+
+        /* Boutons */
+        .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin: 28px 0 8px; }
+        .bouton {
+            padding: 14px 28px; border-radius: 99px;
+            font-weight: 600; text-decoration: none;
+            border: 1px solid var(--or); color: var(--or-clair);
+            transition: transform .25s, box-shadow .25s;
         }
-        nav ul li {
-            margin: 10px 15px; /* Espace entre les éléments */
-        }
-        nav ul li a {
-            color: white; /* Couleur des liens en blanc */
-            text-decoration: none; /* Enlève le soulignement */
-            font-weight: bold; /* Met les liens en gras */
-        }
-        nav ul li a:hover {
-            text-decoration: underline; /* Souligne les liens au survol */
-        }
-        /* Style pour l'élément de navigation actif (non cliquable) */
-        .nav-current {
-            color: #AAAAAA; /* Couleur légèrement grisée pour indiquer l'état actif */
-            font-weight: bold; 
-            text-decoration: none;
-            cursor: default; /* Curseur standard pour montrer que ce n'est pas cliquable */
-        }
-        
-        /* Styles pour votre Post-it dynamique */
+        .bouton.principal { background: linear-gradient(135deg, var(--or-clair), var(--or) 50%, var(--braise)); color: #23110a; border-color: transparent; }
+        .bouton:hover, .bouton:focus-visible { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(224,102,47,.4); }
+
+        /* Message dynamique */
         #postit {
-          width: 80%;
-          max-width: 280px; /* Plus étroit pour l'effet Post-it */
-          min-height: 50px;
-          margin: 30px auto; 
-          padding: 15px 20px;
-          background-color: #333333; /* Gris foncé, cohérent avec le fond noir */
-          border-radius: 4px;
-          border-left: 5px solid #ffcc00; /* Garde la touche de couleur */
-          box-shadow: 2px 2px 8px rgba(255, 255, 255, 0.2); /* Ombre claire sur fond sombre */
-          color: white; /* Texte blanc sur le fond gris foncé */
-          line-height: 1.4;
-          white-space: pre-wrap;
-          font-weight: bold;
-          text-align: left; 
-          transform: rotate(-1deg);
-          display: block; /* Toujours visible */
+            max-width: 440px; margin: 34px auto; padding: 18px 24px;
+            background: rgba(243,234,219,.06);
+            border: 1px solid rgba(217,174,98,.35); border-radius: 16px;
+            box-shadow: 0 0 40px rgba(224,102,47,.14);
+            backdrop-filter: blur(6px);
+            font-family: "Cormorant Garamond", Georgia, serif;
+            font-size: 1.3rem; font-weight: 600; line-height: 1.4;
+            white-space: pre-line; overflow-wrap: anywhere;
+        }
+        #postit::before {
+            content: "✦ Le mot du moment ✦"; display: block; margin-bottom: 6px;
+            font-family: Inter, Arial, sans-serif; font-size: .7rem;
+            letter-spacing: .18em; text-transform: uppercase; color: var(--or);
         }
 
-        img {
-            width: 80%; /* Ajuste la taille de l'image */
-            max-width: 600px;
-            margin: 20px auto; /* Centrage et espacement autour de l'image */
-            display: block;
+        /* Cartes */
+        .cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin: 48px 0; }
+        .carte {
+            display: block; padding: 30px 22px; border-radius: 18px;
+            background: linear-gradient(160deg, var(--prune), rgba(11,7,9,.9));
+            border: 1px solid rgba(217,174,98,.28);
+            color: var(--ivoire); text-decoration: none;
+            transition: transform .35s, border-color .35s, box-shadow .35s;
+        }
+        .carte:hover, .carte:focus-visible {
+            transform: translateY(-8px) rotate(-1deg);
+            border-color: var(--or); box-shadow: 0 18px 40px rgba(224,102,47,.25);
         }
 
-        /* Media Queries pour écrans plus petits */
-        @media (max-width: 768px) {
-            h1 {
-                font-size: 2.5em; 
-            }
-            p {
-                font-size: 1.2em; 
-            }
-            img {
-                width: 90%; 
-            }
-            nav ul li {
-                margin: 10px 5px; 
-            }
+        footer { padding: 24px 0 36px; font-size: .8rem; color: var(--brume); border-top: 1px solid rgba(217,174,98,.18); }
+
+
+        /* ===== Ambiance ===== */
+        body::after { content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+            background: radial-gradient(circle 280px at var(--x,50%) var(--y,20%), rgba(255,170,80,.11), transparent 70%); }
+        .etoiles { position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.5;
+            background-image: radial-gradient(1px 1px at 20px 30px,#f6dca6,transparent), radial-gradient(1px 1px at 130px 90px,#fff,transparent), radial-gradient(1.5px 1.5px at 80px 170px,#d9ae62,transparent);
+            background-size: 190px 230px, 270px 310px, 230px 290px; animation: scintiller 5s ease-in-out infinite alternate; }
+        @keyframes scintiller { from { opacity:.2; } to { opacity:.6; } }
+
+        header { padding: 44px 0 0; }
+        .ornement { color: var(--or); letter-spacing:.6em; font-size:.9rem; margin:0 0 6px; }
+        h1 { filter: drop-shadow(0 0 26px rgba(224,102,47,.35)); text-wrap: balance; }
+        .accroche { max-width:480px; margin:18px auto 0; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.35rem; line-height:1.45; }
+
+        /* ===== Bougies ===== */
+        .autel { display:flex; justify-content:center; align-items:flex-end; gap:22px; height:96px; margin-top:8px; }
+        .bougie { position:relative; width:16px; height:46px; border-radius:4px 4px 2px 2px;
+            background:linear-gradient(90deg,#9c8566,#f3eadb 45%,#8d765a); box-shadow:0 0 30px 6px rgba(224,102,47,.18); }
+        .bougie:nth-child(2) { height:64px; width:19px; }
+        .bougie::before { content:""; position:absolute; left:50%; bottom:100%; width:12px; height:24px; margin:0 0 2px -6px;
+            border-radius:50% 50% 45% 45% / 65% 65% 35% 35%; transform-origin:50% 100%;
+            background:radial-gradient(ellipse at 50% 75%,#fff 0 18%,#ffd27a 40%,#e0662f 75%,transparent);
+            box-shadow:0 0 26px 10px rgba(255,150,60,.35); animation:flamber 1.7s ease-in-out infinite alternate; }
+        .bougie:nth-child(2)::before { animation-duration:2.3s; }
+        .bougie:nth-child(3)::before { animation-duration:1.4s; }
+        @keyframes flamber { 0% { transform:scale(1,1) rotate(-3deg); } 50% { transform:scale(.9,1.15) rotate(2deg); } 100% { transform:scale(1.05,.95) rotate(-1deg); } }
+
+        h2.titre { font-family:"Cinzel Decorative",Georgia,serif; color:var(--or-clair); font-size:clamp(1.35rem,5vw,2rem); margin:60px 0 4px; line-height:1.3; }
+        .note { margin:0 0 24px; color:var(--brume); font-size:.95rem; }
+
+        /* ===== Cartes façon tarot ===== */
+        .cartes { grid-template-columns:repeat(3,1fr); max-width:700px; margin:0 auto; perspective:1000px; }
+        .carte { position:relative; aspect-ratio:2/3; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
+            padding:22px 14px; border-radius:16px; overflow:hidden; border-color:rgba(217,174,98,.6);
+            box-shadow:0 14px 30px rgba(0,0,0,.5), inset 0 0 40px rgba(224,102,47,.08); }
+        .carte::before { content:""; position:absolute; inset:8px; border:1px solid rgba(217,174,98,.35); border-radius:10px; }
+        .carte::after { content:""; position:absolute; top:-60%; left:-90%; width:50%; height:220%; transform:rotate(20deg);
+            background:linear-gradient(90deg,transparent,rgba(255,235,190,.18),transparent); transition:left .7s; }
+        .carte:hover::after, .carte:focus-visible::after { left:140%; }
+        .carte:active { transform:scale(.96); }
+        .carte svg { width:46%; max-width:92px; height:auto; fill:none; stroke:var(--or); stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 0 8px rgba(224,102,47,.6)); }
+        .carte h3 { margin:0; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.4rem; line-height:1.15; color:var(--or-clair); }
+        .carte small { color:var(--brume); font-size:.78rem; line-height:1.4; }
+        .anime .carte { opacity:0; }
+        .anime .carte.vue { animation:tirer .8s ease backwards; opacity:1; }
+        @keyframes tirer { from { opacity:0; transform:translateY(50px) rotateY(90deg); } }
+
+        /* ===== Confiance ===== */
+        .etapes { list-style:none; padding:0; margin:24px auto 56px; max-width:520px; text-align:left; counter-reset:n; }
+        .etapes li { counter-increment:n; display:flex; gap:16px; padding:16px 0; border-bottom:1px solid rgba(217,174,98,.18); }
+        .etapes li::before { content:counter(n); flex:none; width:38px; height:38px; border:1px solid var(--or); border-radius:50%; display:grid; place-items:center; color:var(--or-clair); font-family:"Cormorant Garamond",Georgia,serif; font-size:1.3rem; }
+        .etapes strong { display:block; color:var(--or-clair); }
+        .etapes span { color:var(--brume); font-size:.93rem; }
+
+        @media (max-width:600px) {
+            .page { padding:0 14px; }
+            .actions { flex-direction:column; max-width:320px; margin-left:auto; margin-right:auto; }
+            .cartes { grid-template-columns:repeat(2,1fr); gap:12px; }
+            .carte { padding:16px 10px; gap:8px; }
+            .carte h3 { font-size:1.2rem; }
         }
 
-        @media (max-width: 480px) {
-            h1 {
-                font-size: 2em; 
-            }
-            p {
-                font-size: 1em; 
-            }
-            img {
-                width: 100%; 
-            }
-            nav ul {
-                justify-content: center; 
-            }
-            nav ul li {
-                margin: 10px 5px; 
-            }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation: none !important; transition: none !important; }
+            .anime .carte { opacity: 1; }
         }
     </style>
 </head>
 <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMTZHZKR"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-<header>
-        <h1>La Flamme de l'Ombre</h1>
-        <p>Cartomancien, créateur</p>
-    </header>
-    
-    <div id="postit">
-      S'il y a des infos, elles apparaîtront ici. Chargement en cours...
+
+    <div class="etoiles" aria-hidden="true"></div>
+    <div class="braises" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
     </div>
-    
-    <img src="images/Table.jpeg.jpg" alt="Image de la chaumière" style="width: 80%; max-width: 600px; margin: 20px auto;">
-    
-    <nav>
-        <ul>
-            <li><span class="nav-current">Accueil</span></li> 
-            <li><a href="about.html">À propos</a></li>
-            <li><a href="form.html">Formulaire de Question (Gratuit)</a></li> 
-            <li><a href="contact.html">Contact</a></li>
-            <li><a href="avis.html">Avis</a></li>
-            <li><a href="carte.html">Carte du jour</a></li>
-            <li><a href="Suivi.html">Suivi</a></li>
-        </ul>
-    </nav>
-    
+
+    <div class="page">
+        <header>
+            <p class="ornement" aria-hidden="true">✦ ☾ ✦</p>
+            <h1>La Flamme de l'Ombre</h1>
+            <p class="sous-titre">Cartomancien, créateur</p>
+            <div class="autel" aria-hidden="true"><i class="bougie"></i><i class="bougie"></i><i class="bougie"></i></div>
+            <p class="accroche">Installez-vous, respirez. Les cartes sont un miroir de votre propre guidance intérieure.</p>
+        </header>
+
+        <div class="actions">
+            <a class="bouton principal" href="form.html">Poser ma question gratuite</a>
+            <a class="bouton" href="carte.html">Tirer ma carte du jour</a>
+        </div>
+
+        <div id="postit" aria-live="polite">S'il y a des infos, elles apparaîtront ici. Chargement en cours...</div>
+
+        <main>
+            <h2 class="titre">Choisissez votre carte</h2>
+            <p class="note">Laissez-vous guider.</p>
+            <nav class="cartes" aria-label="Menu principal">
+                <a class="carte" href="form.html">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c8 10 4 14 0 18-4-4-6-9 0-18zM25 30h14v26H25zM16 58h32M32 24v6"/></svg>
+                    <h3>Ma question</h3>
+                    <small>Gratuite, confiée aux cartes</small>
+                </a>
+                <a class="carte" href="carte.html">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="28" r="18"/><path d="M18 52h28l4 7H14zM23 44l-3 8M41 44l3 8M24 24c2-5 5-7 9-7"/></svg>
+                    <h3>Carte du jour</h3>
+                    <small>Une seule par jour</small>
+                </a>
+                <a class="carte" href="Suivi.html">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="28" cy="28" r="17"/><path d="M41 41l15 15M28 18l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>
+                    <h3>Suivi</h3>
+                    <small>Retrouver mon tirage</small>
+                </a>
+                <a class="carte" href="avis.html">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 7l7 17 18 1.5-14 12 4.5 18L32 46l-15.5 9.5 4.500-18-14-12L25 24z"/></svg>
+                    <h3>Avis</h3>
+                    <small>Lire et laisser un mot</small>
+                </a>
+                <a class="carte" href="about.html">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M42 8a25 25 0 1 0 14 40A22 22 0 0 1 42 8zM50 18v10M45 23h10"/></svg>
+                    <h3>À propos</h3>
+                    <small>Qui tire les cartes ?</small>
+                </a>
+                <a class="carte" href="contact.html">
+                    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 16h48v32H8zM8 18l24 19 24-19"/><circle cx="32" cy="44" r="6"/></svg>
+                    <h3>Contact</h3>
+                    <small>M'écrire</small>
+                </a>
+            </nav>
+
+            <h2 class="titre">Comment ça se passe ?</h2>
+            <ol class="etapes">
+                <li><div><strong>Vous posez votre question</strong><span>Avec le formulaire du site, c'est le seul moyen de me la transmettre.</span></div></li>
+                <li><div><strong>Je tire les cartes</strong><span>Une lecture intuitive et personnelle, loin des interprétations figées.</span></div></li>
+                <li><div><strong>Vous recevez votre réponse</strong><span>Par e-mail, ou sur le site avec votre code et votre ID. Le don est libre, sans aucune obligation.</span></div></li>
+            </ol>
+        </main>
+
+        <footer>© <span id="annee">2026</span> La Flamme de l'Ombre. Tous droits réservés.</footer>
+    </div>
+
     <script>
-      window.onload = function() {
-          
-          const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztfW-KIDw1PECfBGg3xDWWoGTQc3El7lIffA2joKxbVEP5FGUIciROEM9zUpLZNOr8/exec'; 
-          const postitElement = document.getElementById('postit');
-          
-          // MESSAGE CLÉ : Message lorsque la cellule A1 est vide
-          const defaultMessage = "Pas d'info particulière actuellement.";
+    (function () {
+        document.getElementById('annee').textContent = new Date().getFullYear();
 
-          if (!postitElement) {
-              console.error("Élément #postit introuvable. Vérifiez l'ID HTML.");
-              return;
-          }
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztfW-KIDw1PECfBGg3xDWWoGTQc3El7lIffA2joKxbVEP5FGUIciROEM9zUpLZNOr8/exec';
+        const postit = document.getElementById('postit');
+        const defaultMessage = "Pas d'info particulière actuellement.";
 
-          fetch(APPS_SCRIPT_URL)
+        fetch(APPS_SCRIPT_URL)
             .then(response => {
-              if (!response.ok) {
-                throw new Error('Erreur de réseau ou script non accessible.');
-              }
-              return response.text(); 
+                if (!response.ok) throw new Error('Erreur de réseau ou script non accessible.');
+                return response.text();
             })
             .then(data => {
-              // Nettoyage du message (supprime espaces et sauts de ligne pour vérifier si c'est VRAIMENT vide)
-              const trimmedData = data.trim();
-
-              // Si la cellule A1 est vide, affiche le message par défaut
-              if (trimmedData.length === 0) {
-                postitElement.innerText = defaultMessage;
-              } else {
-                // Sinon, affiche le message dynamique
-                postitElement.innerText = trimmedData;
-              }
-              
-              postitElement.style.display = 'block'; // Assurer qu'il est visible
+                postit.textContent = data.trim() || defaultMessage;
             })
             .catch(error => {
-              console.error('Erreur lors du chargement du message dynamique:', error);
-              // En cas d'échec de la connexion, affiche un message d'erreur
-              postitElement.innerText = "Erreur de connexion. Impossible de vérifier les infos.";
-              postitElement.style.display = 'block';
+                console.error('Erreur lors du chargement du message dynamique:', error);
+                postit.textContent = "Erreur de connexion. Impossible de vérifier les infos.";
             });
-      };
+    })();
+    </script>
+    <script>
+    (function () {
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        addEventListener('pointermove', function (e) {
+            document.body.style.setProperty('--x', e.clientX + 'px');
+            document.body.style.setProperty('--y', e.clientY + 'px');
+        }, { passive: true });
+        if (!('IntersectionObserver' in window)) return;
+        document.documentElement.classList.add('anime');
+        const vues = new IntersectionObserver(function (entrees) {
+            entrees.filter(function (e) { return e.isIntersecting; }).forEach(function (e, i) {
+                e.target.style.animationDelay = (i * 0.12) + 's';
+                e.target.classList.add('vue');
+                vues.unobserve(e.target);
+            });
+        });
+        document.querySelectorAll('.carte').forEach(function (c) { vues.observe(c); });
+    })();
     </script>
 </body>
 </html>
