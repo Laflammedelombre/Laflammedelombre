@@ -255,6 +255,8 @@
         #creneaux button { display:block; width:100%; min-height:52px; margin:10px 0; cursor:pointer; border-radius:30px; border:1px solid var(--or); background:#2a1721; color:var(--or-clair); font:600 1.05rem Inter,Arial,sans-serif; }
         #creneaux button:hover, #creneaux button:focus-visible { background:linear-gradient(135deg,#f6dca6,#d9ae62 45%,#e0662f); color:#1c0f17; }
         #creneaux button:disabled { opacity:.5; cursor:wait; }
+        #fRefus { margin-top:22px; padding-top:14px; border-top:1px dashed rgba(217,174,98,.35); }
+        #fRefus button { background:#2a1721; color:var(--or-clair); }
         .onglets { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:12px 0 18px; }
         .onglets button { min-height:44px; padding:8px 18px; border-radius:30px; border:1px solid var(--or); background:transparent; color:var(--or-clair); font:600 .95rem Inter,Arial,sans-serif; cursor:pointer; }
         .onglets button.actif { background:linear-gradient(135deg,#f6dca6,#d9ae62 45%,#e0662f); color:#1c0f17; border-color:transparent; }
@@ -267,9 +269,29 @@
         .rassure ul { margin:8px 0 0; padding-left:18px; } .rassure li { margin:6px 0; }
         #message { max-width:600px; margin:14px auto; text-align:center; color:#ffb199; min-height:1.4em; }
         [hidden] { display:none !important; }
+    
+        /* Baguette magique pendant les chargements */
+        html.charge::after { content:'🪄'; position:fixed; right:18px; bottom:18px; z-index:9999; font-size:2.6rem; pointer-events:none; animation:baguette .7s ease-in-out infinite alternate; filter:drop-shadow(0 0 12px #e0662f); }
+        @keyframes baguette { from { transform:rotate(-25deg); } to { transform:rotate(25deg) translateY(-8px); } }
     </style>
 </head>
 <body>
+    <script>
+    // Affiche la baguette tant qu'une demande est en cours (sauf l'actualisation discrète du chat)
+    (function () {
+        var envoyer = window.fetch, n = 0;
+        window.fetch = function (url, o) {
+            var p = envoyer.apply(this, arguments);
+            if (o && String(o.body).indexOf('action=chat') === 0) return p;
+            n++;
+            document.documentElement.classList.add('charge');
+            function fin() { if (!--n) document.documentElement.classList.remove('charge'); }
+            p.then(fin, fin);
+            return p;
+        };
+    })();
+    </script>
+
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMTZHZKR"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
@@ -358,6 +380,11 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                     <p>Les rendez-vous sont des <strong>discussions écrites en direct</strong>. Les heures sont celles de Paris.</p>
                     <div id="prochains"></div>
                     <div id="creneaux"></div>
+                    <form id="fRefus" hidden>
+                        <label class="champ" for="motRefus">Aucun ne convient ? Dites-moi vos disponibilités</label>
+                        <input type="text" id="motRefus" maxlength="300" placeholder="Ex. : plutôt le week-end">
+                        <button class="bouton large">Ces créneaux ne me conviennent pas</button>
+                    </form>
                     <form id="fRdv">
                         <label class="champ" for="mot">Un mot (facultatif)</label>
                         <input type="text" id="mot" maxlength="300">
@@ -496,6 +523,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 b.type = 'button';
                 b.onclick = function () { appeler({ action: 'choisirRdv', jeton: jeton, creneau: q }, b, function (x) { montrerDirect(x); message('Rendez-vous confirmé ✨'); }); };
             });
+            el('fRefus').hidden = !r.rdv.creneaux.length;
             el('fRdv').hidden = r.rdv.etat === 'demande' || r.rdv.etat === 'propose' && r.rdv.creneaux.length > 0;
         }
         // Actualisation discrète, seulement quand la page est visible
@@ -514,6 +542,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         document.addEventListener('visibilitychange', function () { if (!document.hidden) { dernier = 0; direct(); } });
         sur('fMessage', function (f, b) {
             appeler({ action: 'message', jeton: jeton, texte: el('texte').value }, b, function (r) { f.reset(); montrerDirect(r); });
+        });
+        sur('fRefus', function (f, b) {
+            appeler({ action: 'refuserRdv', jeton: jeton, mot: el('motRefus').value }, b, function (r) { f.reset(); montrerDirect(r); message('C\'est noté : de nouveaux créneaux vous seront proposés.'); });
         });
         sur('fRdv', function (f, b) {
             appeler({ action: 'demanderRdv', jeton: jeton, mot: el('mot').value }, b, function (r) { f.reset(); montrerDirect(r); });
