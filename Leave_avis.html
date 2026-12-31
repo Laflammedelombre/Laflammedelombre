@@ -237,9 +237,29 @@
         #submit-button:disabled { opacity:.6; cursor:wait; }
         #response-message { margin-top:18px; padding:14px; border-radius:12px; text-align:center; border:1px solid var(--or); background:rgba(217,174,98,.12); }
         #response-message.ko { border-color:#ff9d7a; color:#ff9d7a; }
+    
+        /* Baguette magique pendant les chargements */
+        html.charge::after { content:'🪄'; position:fixed; right:18px; bottom:18px; z-index:9999; font-size:2.6rem; pointer-events:none; animation:baguette .7s ease-in-out infinite alternate; filter:drop-shadow(0 0 12px #e0662f); }
+        @keyframes baguette { from { transform:rotate(-25deg); } to { transform:rotate(25deg) translateY(-8px); } }
     </style>
 </head>
 <body>
+    <script>
+    // Affiche la baguette tant qu'une demande est en cours (sauf l'actualisation discrète du chat)
+    (function () {
+        var envoyer = window.fetch, n = 0;
+        window.fetch = function (url, o) {
+            var p = envoyer.apply(this, arguments);
+            if (o && String(o.body).indexOf('action=chat') === 0) return p;
+            n++;
+            document.documentElement.classList.add('charge');
+            function fin() { if (!--n) document.documentElement.classList.remove('charge'); }
+            p.then(fin, fin);
+            return p;
+        };
+    })();
+    </script>
+
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-PMTZHZKR"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
@@ -253,6 +273,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="index.html">Accueil</a>
             <a href="about.html">À propos</a>
             <a href="form.html">Question gratuite</a>
+            <a href="espace.html">Mon espace</a>
             <a href="carte.html">Carte du jour</a>
             <a href="Suivi.html">Suivi</a>
             <a href="avis.html">Avis</a>
