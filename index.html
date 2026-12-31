@@ -200,6 +200,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             .carte h3 { font-size:1.2rem; }
         }
 
+        /* Image en arche */
+        .portrait { max-width:400px; margin:32px auto; padding:8px; border:1px solid rgba(217,174,98,.5); border-radius:220px 220px 20px 20px; box-shadow:0 0 70px rgba(224,102,47,.25); }
+        .portrait img { display:block; width:100%; height:auto; border-radius:212px 212px 14px 14px; }
+
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
             .anime .carte { opacity: 1; }
@@ -230,6 +234,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
 
         <div id="postit" aria-live="polite">S'il y a des infos, elles apparaîtront ici. Chargement en cours...</div>
+
+        <div class="portrait"><img src="images/Table.jpeg.jpg" alt="Image de la chaumière"></div>
 
         <main>
             <h2 class="titre">Choisissez votre carte</h2>
