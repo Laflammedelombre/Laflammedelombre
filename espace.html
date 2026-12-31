@@ -252,6 +252,9 @@
         .q { background:#2b2233; border-left:4px solid #b79cff; }
         .r { background:#33220f; border-left:4px solid #e9b85f; }
         .petit { font-size:.85rem; color:var(--brume); }
+        #creneaux button { display:block; width:100%; min-height:52px; margin:10px 0; cursor:pointer; border-radius:30px; border:1px solid var(--or); background:#2a1721; color:var(--or-clair); font:600 1.05rem Inter,Arial,sans-serif; }
+        #creneaux button:hover, #creneaux button:focus-visible { background:linear-gradient(135deg,#f6dca6,#d9ae62 45%,#e0662f); color:#1c0f17; }
+        #creneaux button:disabled { opacity:.5; cursor:wait; }
         .onglets { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:12px 0 18px; }
         .onglets button { min-height:44px; padding:8px 18px; border-radius:30px; border:1px solid var(--or); background:transparent; color:var(--or-clair); font:600 .95rem Inter,Arial,sans-serif; cursor:pointer; }
         .onglets button.actif { background:linear-gradient(135deg,#f6dca6,#d9ae62 45%,#e0662f); color:#1c0f17; border-color:transparent; }
@@ -462,7 +465,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 bloc(rep, 'div', 'texte', t.reponse);
             });
         }
-        var vue = 'vTirages', occupe = false;
+        var vue = 'vTirages', occupe = false, dernier = 0;
         function voir(v) {
             vue = v;
             ['vTirages', 'vChat', 'vRdv'].forEach(function (x) { el(x).hidden = x !== v; });
@@ -489,7 +492,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             if (r.rdv.etat === 'demande') bloc(c, 'div', 'echange q', '⏳ Demande envoyée. Les créneaux proposés apparaîtront ici.');
             if (r.rdv.creneaux.length) bloc(c, 'p', '', 'Choisissez un créneau :');
             r.rdv.creneaux.forEach(function (q) {
-                var b = bloc(c, 'button', 'bouton large', quandFr(q));
+                var b = bloc(c, 'button', '', '📅 ' + quandFr(q));
                 b.type = 'button';
                 b.onclick = function () { appeler({ action: 'choisirRdv', jeton: jeton, creneau: q }, b, function (x) { montrerDirect(x); message('Rendez-vous confirmé ✨'); }); };
             });
@@ -497,7 +500,10 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
         // Actualisation discrète, seulement quand la page est visible
         function direct() {
-            if (occupe || !jeton || el('espace').hidden || vue === 'vTirages' || document.hidden) return;
+            if (occupe || !jeton || el('espace').hidden) return;
+            // Toutes les 5 s sur le chat ou les RDV ; sinon toutes les 25 s, juste pour rester « en ligne »
+            if ((vue === 'vTirages' || document.hidden) && Date.now() - dernier < 25000) return;
+            dernier = Date.now();
             occupe = true;
             fetch(API, { method: 'POST', body: new URLSearchParams({ action: 'chat', jeton: jeton }) })
                 .then(function (r) { return r.json(); })
@@ -505,13 +511,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 .catch(function () { occupe = false; });
         }
         setInterval(direct, 5000);
+        document.addEventListener('visibilitychange', function () { if (!document.hidden) { dernier = 0; direct(); } });
         sur('fMessage', function (f, b) {
             appeler({ action: 'message', jeton: jeton, texte: el('texte').value }, b, function (r) { f.reset(); montrerDirect(r); });
         });
         sur('fRdv', function (f, b) {
             appeler({ action: 'demanderRdv', jeton: jeton, mot: el('mot').value }, b, function (r) { f.reset(); montrerDirect(r); });
         });
-        function charger() { appeler({ action: 'moi', jeton: jeton }, null, montrer); }
+        function charger() { appeler({ action: 'moi', jeton: jeton }, null, function (r) { montrer(r); dernier = 0; direct(); }); }
         function sur(id, fn) { el(id).addEventListener('submit', function (e) { e.preventDefault(); fn(e.target, e.target.querySelector('button')); }); }
 
         sur('fEmail', function (f, b) {
