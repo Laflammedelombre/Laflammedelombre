@@ -154,6 +154,74 @@ label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px}input,se
   #kpiBookModal .kpi-chart-wrapper { max-height: 160px !important; height: 160px !important; }
 }
 </style>
+
+<!-- ===== HABILLAGE "GRIMOIRE" : à supprimer pour revenir à l'ancien look ===== -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,600;1,500&display=swap');
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 80% 50% at 50% -5%,color-mix(in srgb,var(--gold) 26%,transparent),transparent 70%),
+             radial-gradient(ellipse 60% 50% at 100% 90%,color-mix(in srgb,var(--purple) 30%,transparent),transparent 70%)}
+.particle{opacity:.28}
+
+/* Menu latéral */
+.sidebar{overflow-y:auto}
+.logo-symbol{filter:drop-shadow(0 0 14px var(--gold));animation:flotter 4s ease-in-out infinite}
+@keyframes flotter{50%{transform:translateY(-5px)}}
+.sidebar .nav-btn{border-radius:99px;margin:2px 0;transition:.2s}
+.sidebar .nav-btn:hover{transform:translateX(4px)}
+.sidebar .nav-btn.active{box-shadow:inset 0 0 0 1px var(--gold),0 0 18px color-mix(in srgb,var(--gold) 30%,transparent)}
+
+/* Titres et accueil */
+.page-header h2{font-family:'Cinzel Decorative',Cinzel,serif;color:var(--gold2)}
+.hero{border-radius:28px;text-align:center;box-shadow:var(--shadow),inset 0 0 70px color-mix(in srgb,var(--gold) 14%,transparent)}
+.hero::after{content:"🕯️";position:absolute;right:18px;bottom:10px;font-size:38px;filter:drop-shadow(0 0 18px #ffb347);animation:flotter 3s ease-in-out infinite;pointer-events:none}
+.hero h2{font-family:'Cinzel Decorative',Cinzel,serif;color:var(--gold2)}
+.quote{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:22px;line-height:1.45}
+
+/* Cartes */
+.card{border-radius:22px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.card.stat{text-align:center;position:relative;overflow:hidden}
+.card.stat::before{content:"✦";position:absolute;top:6px;right:10px;color:var(--gold);opacity:.6}
+.card.stat .stat-number{font-family:Cinzel,serif;color:var(--gold2);text-shadow:0 0 18px color-mix(in srgb,var(--gold) 60%,transparent)}
+@media(hover:hover){.card.stat:hover,#wishlistGrid .card:hover,#favoritesGrid .card:hover{transform:translateY(-5px);border-color:var(--gold)}}
+
+/* Étagères et dos de livres */
+.bookshelf,.pal-bookshelf{border-radius:22px;border-color:#2a170d;box-shadow:inset 0 30px 60px #000a,0 0 0 1px var(--border),0 24px 55px #000a}
+.shelf,.pal-shelf-vrac{border-bottom-color:#5a3822;border-radius:0 0 6px 6px;background:radial-gradient(ellipse 60% 90% at 50% 100%,#ffb34724,transparent)}
+.book,.pal-book-vrac{height:118px;border-radius:5px 5px 2px 2px;box-shadow:inset -7px 0 9px #0006,inset 4px 0 5px #fff2,4px 5px 9px #0009}
+.book:nth-child(3n){height:126px;width:48px}.book:nth-child(4n+2){height:104px;width:40px}
+.book::before,.book::after,.pal-book-vrac::before,.pal-book-vrac::after{content:"";position:absolute;left:4px;right:4px;height:5px;border-top:1px solid #f6dca6aa;border-bottom:1px solid #f6dca6aa;pointer-events:none}
+.book::before,.pal-book-vrac::before{top:7px}.book::after,.pal-book-vrac::after{bottom:7px}
+.book.gold,.pal-book-vrac.gold{padding:0}
+.book span,.pal-book-vrac span{max-height:80px;overflow:hidden;text-shadow:0 1px 2px #000}
+.book:hover{transform:translateY(-12px);box-shadow:0 0 18px color-mix(in srgb,var(--gold) 60%,transparent)}
+
+/* Boutons, champs, fenêtres */
+button.primary,button.gold,button.secondary,button.danger{border-radius:99px;font-weight:600;transition:transform .15s,filter .2s}
+button.primary{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1d1208;border-color:transparent;box-shadow:0 8px 22px color-mix(in srgb,var(--gold) 30%,transparent)}
+button:active{transform:scale(.95)}
+input,select,textarea{border-radius:14px}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.modal{border-radius:26px;border-color:var(--gold)}
+.progress{box-shadow:0 0 12px var(--gold)}
+.timer-display{text-align:center;font-size:52px;text-shadow:0 0 24px color-mix(in srgb,var(--gold) 70%,transparent)}
+.theme-card{border-radius:18px}
+
+/* Barre du bas sur téléphone */
+.barre{display:none}
+@media(max-width:900px){
+  input,select,textarea{font-size:16px}
+  .main{padding-bottom:110px}
+  .barre{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:18;padding:6px;border-radius:28px;background:var(--panel);backdrop-filter:blur(16px);border:1px solid var(--border);box-shadow:0 12px 35px #000b}
+  .barre button{background:none;border:0;color:var(--muted);font:500 11px Inter,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;border-radius:20px;cursor:pointer}
+  .barre b{font-size:21px;line-height:1.2}
+  .barre .actif{color:var(--gold2);background:color-mix(in srgb,var(--gold) 16%,transparent)}
+  .barre .centre b{display:grid;place-items:center;width:54px;height:54px;margin-top:-28px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 0 24px color-mix(in srgb,var(--gold) 70%,transparent)}
+  .toast{bottom:100px;left:14px;right:14px;text-align:center}
+  .toast:not(.show){visibility:hidden}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
@@ -2170,6 +2238,24 @@ function onBookSubmitted() {
 restoreChronoFromStorage();
 initGenresDropdowns();
 loadFromSheets();
+</script>
+
+<nav class="barre" aria-label="Raccourcis">
+  <button data-page="home" class="actif" onclick="showPageName('home')"><b>🏠</b>Accueil</button>
+  <button data-page="library" onclick="showPageName('library')"><b>📚</b>Biblio</button>
+  <button data-page="current" class="centre" onclick="showPageName('current')"><b>📖</b>Lire</button>
+  <button data-page="pal" onclick="showPageName('pal')"><b>📋</b>PAL</button>
+  <button onclick="toggleMenu()"><b>☰</b>Menu</button>
+</nav>
+<script>
+  // Allume le bon onglet, quelle que soit la façon dont on a changé de page
+  document.querySelectorAll('section.page').forEach(function (p) {
+    new MutationObserver(function () {
+      if (!p.classList.contains('active')) return;
+      document.querySelectorAll('.barre [data-page]').forEach(function (b) { b.classList.toggle('actif', b.dataset.page === p.id); });
+      window.scrollTo(0, 0);
+    }).observe(p, { attributes: true, attributeFilter: ['class'] });
+  });
 </script>
 </body>
 </html>
