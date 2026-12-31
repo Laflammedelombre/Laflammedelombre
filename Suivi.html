@@ -404,7 +404,7 @@
                     badge.innerText = "Demande annulée"; badge.style.background = "#8b3a3a";
                     document.getElementById('feedbackForm').style.display = "none";
                     document.getElementById('resReponse').innerHTML = "<i>Cette demande a été annulée. Une question ? Contactez-moi.</i>";
-                } else if (data.statut === "EN_ATTENTE") {
+                } else if (/^EN.ATTENTE$/.test(data.statut)) {
                     badge.innerText = "En attente"; badge.style.background = "#6b55a3";
                     document.getElementById('feedbackForm').style.display = "none";
                     document.getElementById('resReponse').innerHTML = "<i>Votre demande est en attente, je reviens vers vous.</i>";
