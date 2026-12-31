@@ -8,12 +8,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 })(window,document,'script','dataLayer','GTM-PMTZHZKR');</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Tirez votre carte du jour sur La Flamme de l'Ombre.">
+    <meta name="description" content="Les avis publiés sur La Flamme de l'Ombre.">
     <meta name="theme-color" content="#0b0709">
 
     <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔮</text></svg>">
 
-    <title>Carte du jour - La Flamme de l'Ombre</title>
+    <title>Avis Clients - La Flamme de l'Ombre</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -213,25 +213,12 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         .bloc strong { color:var(--or-clair); }
         .intro { max-width:620px; margin:0 auto 22px; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.4rem; line-height:1.45; }
 
-        /* ===== Page Carte du jour ===== */
-        .tapis { position:relative; width:min(300px,76vw); aspect-ratio:2/3; margin:30px auto; perspective:1200px; }
-        .tapis::before { content:""; position:absolute; pointer-events:none; inset:-18%; border-radius:50%; background:radial-gradient(closest-side,rgba(232,150,60,.38),transparent); animation:respirer 4s ease-in-out infinite alternate; }
-        .tapis.revelee::before { inset:-34%; }
-        @keyframes respirer { from { opacity:.45; transform:scale(.92); } to { opacity:1; transform:scale(1.06); } }
-        #carte-tiree { position:absolute; inset:0; width:100%; padding:0; border:0; background:none; cursor:pointer; transform-style:preserve-3d; transition:transform 2.6s cubic-bezier(.3,.1,.2,1); }
-        #carte-tiree:disabled { cursor:default; }
-        .revelee #carte-tiree { transform:rotateY(900deg); }
-        .face { position:absolute; inset:0; border-radius:16px; border:1px solid var(--or); backface-visibility:hidden; -webkit-backface-visibility:hidden; box-shadow:0 20px 45px rgba(0,0,0,.6); background-position:center; background-size:contain; background-repeat:no-repeat; background-color:var(--prune); }
-        .dos { background-image:url('images/Byj.jpg'), linear-gradient(160deg,#2a1420,#0b0709); background-size:contain, cover; }
-        .devant { transform:rotateY(180deg); }
-        #tirage { min-height:40px; }
-        #message { max-width:560px; margin:0 auto; font-family:"Cormorant Garamond",Georgia,serif; font-size:1.55rem; font-style:italic; line-height:1.45; }
-        .apres { animation:apparaitre 1s ease both; }
-        @keyframes apparaitre { from { opacity:0; transform:translateY(16px); } }
-        button.bouton { font:600 1rem Inter,Arial,sans-serif; cursor:pointer; }
-        [hidden] { display:none !important; }
-        html { overflow-x:hidden; }
-        .page { overflow-x:clip; }
+        /* ===== Page Avis ===== */
+        .avis { position:relative; }
+        .avis .etoiles-note { color:var(--or); font-size:1.25rem; letter-spacing:.15em; text-align:center; text-shadow:0 0 12px rgba(224,102,47,.7); }
+        .avis blockquote { margin:12px 0; font-family:"Cormorant Garamond",Georgia,serif; font-style:italic; font-size:1.3rem; line-height:1.45; text-align:center; white-space:pre-line; overflow-wrap:anywhere; }
+        .avis .signature { text-align:center; color:var(--brume); font-size:.85rem; }
+        .avis .signature strong { display:block; font-size:1rem; }
 
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -253,36 +240,24 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="index.html">Accueil</a>
             <a href="about.html">À propos</a>
             <a href="form.html">Question gratuite</a>
-            <a href="carte.html" aria-current="page">Carte du jour</a>
+            <a href="carte.html">Carte du jour</a>
             <a href="Suivi.html">Suivi</a>
-            <a href="avis.html">Avis</a>
+            <a href="avis.html" aria-current="page">Avis</a>
             <a href="contact.html">Contact</a>
         </nav>
 
         <header>
             <p class="ornement" aria-hidden="true">✦ ☾ ✦</p>
-            <h1>La carte du jour</h1>
+            <h1>Avis de nos Clients</h1>
         </header>
 
         <main>
-            <p class="note" style="max-width:460px;margin:16px auto 0">Attention : Il est important de ne tirer qu'une seule carte par jour, sinon cela pourrait perdre de son sens.</p>
+            <div class="portrait"><img src="images/avis.image.jpeg" alt="Sorcier tapant sur son ordinateur avec un Maine Coon"></div>
 
-            <div class="tapis" id="tapis">
-                <button type="button" id="carte-tiree" aria-label="Révéler la carte du jour">
-                    <span class="face dos"></span>
-                    <span class="face devant" id="devant"></span>
-                </button>
-            </div>
+            <div class="actions"><a class="bouton principal" href="Leave_avis.html">Laisser un commentaire</a></div>
+            <p class="note">Les avis sont mis à jour après approbation.</p>
 
-            <div id="tirage" aria-live="polite">
-                <button type="button" class="bouton principal" id="reveler">Révéler la carte du jour</button>
-                <p id="message" hidden></p>
-            </div>
-
-            <div id="suite" hidden>
-                <p class="note" style="margin-top:28px">Pour approfondir cette lecture, n'hésitez pas à poser une question via le formulaire gratuit.</p>
-                <div class="actions"><a class="bouton principal" href="form.html">Accéder au Formulaire (Gratuit)</a></div>
-            </div>
+            <div id="avis-list-container" aria-live="polite"><p class="note">Chargement des avis...</p></div>
         </main>
 
         <footer style="margin-top:44px">© <span id="annee">2026</span> La Flamme de l'Ombre. Tous droits réservés.</footer>
@@ -310,134 +285,48 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </script>
 <script>
     (function () {
-        var cards = [
-            { img: 'images/cartes/1.jpeg', text: "Aujourd'hui, ouvrez-vous aux autres. La clé est dans les mots que vous choisissez." },
-            { img: 'images/cartes/2.jpeg', text: "Affrontez vos peurs avec courage. Une discussion difficile peut mener à la lumière." },
-            { img: 'images/cartes/3.jpeg', text: "Le succès est à portée de main. Continuez à avancer avec confiance." },
-            { img: 'images/cartes/4.jpeg', text: "Un changement inattendu vous attend. Ne le craignez pas, il vous apportera de nouvelles opportunités." },
-            { img: 'images/cartes/5.jpeg', text: "Il y a une faille à combler. Une petite réparation peut prévenir de plus gros dégâts." },
-            { img: 'images/cartes/6.jpeg', text: "Laissez-vous porter par le flux des émotions. La fluidité est votre alliée aujourd'hui." },
-            { img: 'images/cartes/7.jpeg', text: "Prenez soin de votre corps. Il est le temple qui abrite votre esprit." },
-            { img: 'images/cartes/8.jpeg', text: "Laissez place à l'innocence et à la curiosité. Parfois, l’enfant en nous connaît déjà toutes les réponses." },
-            { img: 'images/cartes/9.jpeg', text: "Un déplacement, qu'il soit physique ou spirituel, s'annonce. Ouvrez-vous à l'inconnu." },
-            { img: 'images/cartes/10.jpeg', text: "Acceptez vos vulnérabilités. C'est en reconnaissant vos failles que vous trouvez votre vraie force." },
-            { img: 'images/cartes/11.jpeg', text: "La force intérieure vous guidera. Utilisez-la pour avancer avec confiance." },
-            { img: 'images/cartes/12.jpeg', text: "Calmez les tempêtes intérieures. Trouvez la paix au milieu du chaos." },
-            { img: 'images/cartes/13.jpeg', text: "Vos pensées sont votre arme. Concentrez-vous pour dompter vos doutes." },
-            { img: 'images/cartes/14.jpeg', text: "Prenez soin de votre corps. Il est le temple qui abrite votre esprit." },
-            { img: 'images/cartes/15.jpeg', text: "Laissez-vous porter par le flux des émotions. La fluidité est votre alliée aujourd'hui." },
-            { img: 'images/cartes/16.jpeg', text: "Ancrez-vous dans le présent. Les racines solides permettent de croître plus haut." },
-            { img: 'images/cartes/17.jpeg', text: "Libérez-vous des poids inutiles. La légèreté du cœur vous fait avancer." },
-            { img: 'images/cartes/18.jpeg', text: "Embrasez votre passion. Aujourd'hui est un jour pour agir avec intensité." },
-            { img: 'images/cartes/19.jpeg', text: "Un déplacement, qu'il soit physique ou spirituel, s'annonce. Ouvrez-vous à l'inconnu." },
-            { img: 'images/cartes/20.jpeg', text: "Il y a de la force dans la solitude. Profitez de ce moment pour vous recentrer." },
-            { img: 'images/cartes/21.jpeg', text: "Votre foyer est un lieu de paix. Protégez-le et trouvez-y refuge." },
-            { img: 'images/cartes/22.jpeg', text: "Tout vous sourit. Profitez pleinement de cette énergie lumineuse." },
-            { img: 'images/cartes/23.jpeg', text: "Un défi se dresse devant vous. Mais rappelez-vous, chaque obstacle est une opportunité de grandir." },
-            { img: 'images/cartes/24.jpeg', text: "Prenez garde à l'excès de contrôle. Parfois, lâcher prise mène à de meilleures solutions." },
-            { img: 'images/cartes/25.jpeg', text: "N'acceptez pas de vous effacer. C'est le moment de reprendre votre pouvoir." },
-            { img: 'images/cartes/26.jpeg', text: "Libérez-vous de ce qui vous retient captif. Aujourd'hui, choisissez votre liberté." },
-            { img: 'images/cartes/27.jpeg', text: "Quelque chose ou quelqu'un tente de vous contrôler. Soyez vigilant et imposez vos limites." },
-            { img: 'images/cartes/28.jpeg', text: "Vous êtes en pleine transformation. Acceptez les changements qui vous mèneront vers une meilleure version de vous-même." },
-            { img: 'images/cartes/29.jpeg', text: "Une main tendue est proche. N'ayez pas peur de demander ou d'accepter de l'aide." },
-            { img: 'images/cartes/30.jpeg', text: "Un obstacle peut être franchi avec persévérance. Ne renoncez pas." },
-            { img: 'images/cartes/31.jpeg', text: "Une union ou une collaboration s'annonce. Ensemble, vous irez plus loin." },
-            { img: 'images/cartes/32.jpeg', text: "Attendez-vous à des nouvelles importantes. Elles changeront peut-être le cours de votre journée." },
-            { img: 'images/cartes/33.jpeg', text: "L’administratif vous appelle. Restez vigilant aux détails." },
-            { img: 'images/cartes/34.jpeg', text: "L'équilibre entre donner et recevoir est crucial. Ce que vous semez aujourd'hui, vous le récolterez demain." },
-            { img: 'images/cartes/35.jpeg', text: "Il est temps de réfléchir. Remettre en question vos choix peut vous ouvrir de nouvelles portes." },
-            { img: 'images/cartes/36.jpeg', text: "Apprenez de vos expériences et de celles des autres. Chaque savoir vous fait grandir." },
-            { img: 'images/cartes/37.jpeg', text: "Un nouveau chapitre s'ouvre. Soyez prêt à embrasser l'inconnu." },
-            { img: 'images/cartes/38.jpeg', text: "L'abondance vous entoure. Soyez reconnaissant pour ce que vous avez." },
-            { img: 'images/cartes/39.jpeg', text: "Le bonheur est à portée de main. Profitez des petites joies de la vie." },
-            { img: 'images/cartes/40.jpeg', text: "L'ange est à vos côtés aujourd'hui. Une protection divine vous entoure, apportant paix et guidance." },
-            { img: 'images/cartes/41.jpeg', text: "Le diable représente la tentation. Prenez garde aux distractions et aux choix impulsifs." },
-            { img: 'images/cartes/42.jpeg', text: "Vous êtes à un carrefour important. Choisissez la voie qui résonne le plus avec votre cœur." },
-            { img: 'images/cartes/43.jpeg', text: "La route est ouverte devant vous, mais prenez le temps de bien réfléchir avant de choisir une direction." },
-            { img: 'images/cartes/44.jpeg', text: "La distance peut parfois renforcer les liens. Restez connecté avec ceux que vous aimez." },
-            { img: 'images/cartes/45.jpeg', text: "La sérénité vous entoure. Prenez un moment pour savourer la tranquillité." },
-            { img: 'images/cartes/46.jpeg', text: "La lenteur n'est pas synonyme d'échec. Profitez du voyage, même s'il est long." },
-            { img: 'images/cartes/47.jpeg', text: "Les choses vont s'accélérer. Préparez-vous à une période de changement rapide." },
-            { img: 'images/cartes/48.jpeg', text: "Le printemps annonce un renouveau. De nouvelles opportunités se profilent à l'horizon." },
-            { img: 'images/cartes/49.jpeg', text: "L'hiver est un moment de réflexion. Prenez le temps de recharger vos énergies." },
-            { img: 'images/cartes/50.jpeg', text: "L'automne symbolise la récolte. Profitez des fruits de vos efforts." },
-            { img: 'images/cartes/51.jpeg', text: "L'été apporte chaleur et épanouissement. C'est le moment de s'ouvrir aux autres." },
-            { img: 'images/cartes/52.jpeg', text: "L'enfant représente la pureté et l'innocence. Faites confiance à votre intuition." },
-            { img: 'images/cartes/53.jpeg', text: "La femme joue un rôle central aujourd'hui. Son énergie vous guide." },
-            { img: 'images/cartes/54.jpeg', text: "L'amitié est précieuse. Prenez soin de vos amis et ils prendront soin de vous." },
-            { img: 'images/cartes/55.jpeg', text: "La réponse est peut-être incertaine. Soyez patient et restez ouvert aux possibilités." },
-            { img: 'images/cartes/56.jpeg', text: "La famille est votre pilier. Recherchez leur soutien dans les moments difficiles." },
-            { img: 'images/cartes/57.jpeg', text: "L'argent circule, mais faites preuve de prudence dans vos dépenses aujourd'hui." },
-            { img: 'images/cartes/58.jpeg', text: "Prenez soin de votre bien-être aujourd'hui. Le corps a besoin d'attention." },
-            { img: 'images/cartes/59.jpeg', text: "L'amour vous entoure. Soyez ouvert à recevoir cette belle énergie." },
-            { img: 'images/cartes/60.jpeg', text: "Le travail acharné porte ses fruits. Continuez sur cette voie." },
-            { img: 'images/cartes/61.jpeg', text: "Restez vigilant, mais sachez que chaque blessure guérit avec le temps." },
-            { img: 'images/cartes/62.jpeg', text: "La confiance est précieuse. Accordez-la à ceux qui le méritent." },
-            { img: 'images/cartes/63.jpeg', text: "Vous avez entre vos mains la clé de votre destin. Osez ouvrir cette porte." },
-            { img: 'images/cartes/64.jpeg', text: "N'attendez pas pour demander de l'aide. Parfois, tendre la main est un signe de force." },
-            { img: 'images/cartes/65.jpeg', text: "Prenez le temps de guérir. Chaque cicatrice a une histoire à raconter." },
-            { img: 'images/cartes/66.jpeg', text: "Restez dans l’instant. Ce moment est le seul qui compte vraiment." },
-            { img: 'images/cartes/67.jpeg', text: "Le futur est encore à écrire. Chaque action aujourd'hui façonne demain." },    
-            { img: 'images/cartes/68.jpeg', text: "Ne laissez pas le passé définir votre présent. Ce qui est fait ne peut être changé, mais vous pouvez avancer." },
-            { img: 'images/cartes/69.jpeg', text: "Ce que vous attendez ne viendra pas de cette façon. Il est temps de chercher ailleurs." },
-            { img: 'images/cartes/70.jpeg', text: "L'univers vous dit oui. C'est le moment d'agir avec confiance." },
-            { img: 'images/cartes/71.jpeg', text: "Une énergie masculine est en jeu aujourd'hui. Fiez-vous à cette force protectrice." },
-            { img: 'images/cartes/72.jpeg', text: "Votre relation amoureuse est sous les projecteurs. N’oubliez pas l'importance de la communication." },
-            { img: 'images/cartes/73.jpeg', text: "C'est vous qui êtes au centre de cette énergie. Faites confiance à votre instinct." },
-            { img: 'images/cartes/74.jpeg', text: "L'instabilité vous pousse à vous adapter et à grandir. Ne craignez pas le changement." },
-            { img: 'images/cartes/75.jpeg', text: "Une connexion numérique vous apportera des informations importantes aujourd'hui." },
-            { img: 'images/cartes/76.jpeg', text: "Une révélation pourrait changer la donne. Soyez prêt à accueillir la vérité." },
-            { img: 'images/cartes/77.jpeg', text: "L'habitude est rassurante, mais le changement vous apportera de nouvelles opportunités." }
-        ];
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyj203cWTlHOhsWWeOLVB3zCg_16oTjcrwuMwxRh-HujuPGSUJhCTev_NhnPOPTjg-QfQ/exec';
+        const liste = document.getElementById('avis-list-container');
 
-        const tapis = document.getElementById('tapis');
-        const carte = document.getElementById('carte-tiree');
-        const bouton = document.getElementById('reveler');
-        const message = document.getElementById('message');
-        const suite = document.getElementById('suite');
-        const doux = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const jour = new Date().toLocaleDateString('fr-FR');
-
-        // Une seule carte par jour : on la retient sur l'appareil du visiteur
-        let dejaTiree = null;
-        try {
-            const memo = JSON.parse(localStorage.getItem('carteDuJour'));
-            if (memo && memo.jour === jour && cards[memo.index]) dejaTiree = memo.index;
-        } catch (e) {}
-
-        function reveler() {
-            carte.disabled = true;
-            bouton.hidden = true;
-            let index = dejaTiree;
-            if (index === null) {
-                index = Math.floor(Math.random() * cards.length);
-                try { localStorage.setItem('carteDuJour', JSON.stringify({ jour: jour, index: index })); } catch (e) {}
-            }
-            const choisie = cards[index];
-            const image = new Image();
-            let fait = false;
-            function retourner() {
-                if (fait) return;
-                fait = true;
-                document.getElementById('devant').style.backgroundImage = 'url("' + choisie.img + '")';
-                tapis.classList.add('revelee');
-                setTimeout(function () {
-                    message.textContent = choisie.text;
-                    message.hidden = false;
-                    message.classList.add('apres');
-                    suite.hidden = false;
-                    suite.classList.add('apres');
-                    carte.setAttribute('aria-label', 'Votre carte du jour');
-                }, doux ? 0 : 2600);
-            }
-            image.onload = image.onerror = retourner;
-            image.src = choisie.img;
-            setTimeout(retourner, 1500);
+        // textContent : ce qu'un visiteur a écrit est affiché comme du texte, jamais exécuté
+        function ajouter(parent, balise, classe, texte) {
+            const el = document.createElement(balise);
+            if (classe) el.className = classe;
+            if (texte !== undefined) el.textContent = texte;
+            parent.appendChild(el);
+            return el;
+        }
+        function message(texte) {
+            liste.textContent = '';
+            ajouter(liste, 'p', 'note', texte);
         }
 
-        carte.addEventListener('click', reveler);
-        bouton.addEventListener('click', reveler);
-        if (dejaTiree !== null) reveler();
+        fetch(APPS_SCRIPT_URL + '?action=getAvis')
+            .then(function (r) {
+                if (!r.ok) throw new Error('Erreur réseau ou Apps Script non accessible.');
+                return r.json();
+            })
+            .then(function (avisList) {
+                if (avisList.length === 0) return message('Aucun avis publié pour le moment.');
+                liste.textContent = '';
+                avisList.forEach(function (avis) {
+                    const note = Math.max(1, Math.min(5, parseInt(avis.Note) || 0));
+                    const carte = ajouter(liste, 'article', 'bloc avis');
+                    const etoiles = ajouter(carte, 'div', 'etoiles-note', '★'.repeat(note) + '☆'.repeat(5 - note));
+                    etoiles.setAttribute('role', 'img');
+                    etoiles.setAttribute('aria-label', note + ' sur 5');
+                    ajouter(carte, 'blockquote', '', '« ' + (avis.Avis || '') + ' »');
+                    const signature = ajouter(carte, 'div', 'signature');
+                    ajouter(signature, 'strong', '', avis.Prénom || 'Anonyme');
+                    const date = new Date(avis.Date);
+                    ajouter(signature, 'span', '', !avis.Date || isNaN(date) ? 'Date inconnue'
+                        : date.toLocaleDateString('fr-FR', { year: 'numeric', month: 'long', day: 'numeric' }));
+                });
+            })
+            .catch(function (e) {
+                console.error('Erreur de chargement des avis:', e);
+                message('Les avis sont momentanément indisponibles. Revenez un peu plus tard.');
+            });
     })();
     </script>
 </body>
