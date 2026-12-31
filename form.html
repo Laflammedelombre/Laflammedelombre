@@ -242,6 +242,12 @@
         /* Baguette magique pendant les chargements */
         html.charge::after { content:'🪄'; position:fixed; right:18px; bottom:18px; z-index:9999; font-size:2.6rem; pointer-events:none; animation:baguette .7s ease-in-out infinite alternate; filter:drop-shadow(0 0 12px #e0662f); }
         @keyframes baguette { from { transform:rotate(-25deg); } to { transform:rotate(25deg) translateY(-8px); } }
+    
+        #choix[hidden], #questionForm[hidden] { display:none; }
+        .choix { text-align:center; margin-bottom:18px; }
+        .choix h2 { margin-top:0; }
+        .choix .bouton { display:inline-block; width:auto; margin-top:10px; }
+        .choix button.bouton { background:#2a1721; color:#f6dca6; border:1px solid #d9ae62; }
     </style>
 </head>
 <body>
@@ -286,7 +292,19 @@
         </header>
 
         <main style="max-width:620px;margin:0 auto">
-    <form id="questionForm" class="bloc">
+    <div id="choix">
+        <div class="bloc choix">
+            <h2>✨ Avec inscription</h2>
+            <p>Gratuite, rapide et sans spam. Vos réponses restent dans votre espace, avec discussion écrite en direct et rendez-vous.</p>
+            <a class="bouton principal" href="espace.html">Aller à mon espace</a>
+        </div>
+        <div class="bloc choix">
+            <h2>✉️ Sans inscription</h2>
+            <p>Vous remplissez le formulaire et recevez la réponse uniquement par e-mail.</p>
+            <button type="button" id="sansCompte" class="bouton">Remplir le formulaire</button>
+        </div>
+    </div>
+    <form id="questionForm" class="bloc" hidden>
         <h2>Vous</h2>
 
 
@@ -352,24 +370,9 @@
     </div>
 
     <h2 class="suite">La réponse</h2>
+    <p class="aide">Sans inscription, votre tirage vous est envoyé <strong>uniquement par e-mail</strong>. Vous recevez d'abord une confirmation.</p>
 
-    <div class="form-group">
-        <label for="methode_reception">Méthode de réception de la réponse</label>
-        <select name="methode_reception" id="methode_reception" required onchange="updateView()">
-            <option value="" disabled selected>-- Choisissez --</option>
-            <option value="email">Directement par réponse email</option>
-            <option value="site">Via le site avec code et ID</option>
-        </select>
-        
-        <div id="descMail" class="info-box">
-          Vous allez recevoir un e-mail de confirmation indiquant que votre demande est bien enregistrée. Votre tirage vous sera ensuite envoyé directement par e-mail dès qu'il sera traité.
-        </div>
-        <div id="descSite" class="info-box">
-          Vous allez recevoir par e-mail vos codes d'accès (ID et Code secret). Un second e-mail vous sera envoyé automatiquement dès que votre tirage sera disponible pour consultation sur notre espace de suivi.
-        </div>
-    </div>
-
-    <input type="hidden" name="copie_mail" id="copie_mail_hidden" value="off">
+    <input type="hidden" name="copie_mail" id="copie_mail_hidden" value="on">
 
     <!-- Honeypot anti-bot : invisible pour les visiteurs -->
     <input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; width:1px; height:1px; opacity:0;">
@@ -408,23 +411,12 @@
     // Protection anti-bot : heure de chargement de la page
     const pageLoadTime = Date.now();
 
-    function updateView() {
-        const choix = document.getElementById('methode_reception').value;
-        const descMail = document.getElementById('descMail');
-        const descSite = document.getElementById('descSite');
-        const hiddenInput = document.getElementById('copie_mail_hidden');
-
-        descMail.style.display = 'none';
-        descSite.style.display = 'none';
-
-        if (choix === 'email') {
-            descMail.style.display = 'block';
-            hiddenInput.value = 'on';
-        } else if (choix === 'site') {
-            descSite.style.display = 'block';
-            hiddenInput.value = 'off';
-        }
-    }
+    document.getElementById('sansCompte').onclick = function () {
+        document.getElementById('choix').hidden = true;
+        const f = document.getElementById('questionForm');
+        f.hidden = false;
+        f.scrollIntoView({ block: 'start' });
+    };
 
     function calculerAge(idDate, idAge) {
         const val = document.getElementById(idDate).value;
@@ -458,7 +450,6 @@
         submitBtn.disabled = true;
         submitBtn.innerText = "Envoi en cours...";
         
-        const choixMethode = document.getElementById('methode_reception').value;
         const formData = new FormData(form);
 
         fetch(APPS_SCRIPT_URL, { method: 'POST', body: new URLSearchParams(formData) })
@@ -467,30 +458,14 @@
             if (data.result === 'success') {
                 form.style.display = "none";
                 
-                let cadreContenu = "";
-                
-                if (choixMethode === 'email') {
-                    // Format pour réponse par EMAIL
-                    cadreContenu = `
-                        <p class="grand">
-                            Un e-mail de confirmation vient de vous être envoyé.
-                        </p>`;
-                } else {
-                    // Format pour consultation sur SITE (ID + CODE)
-                    cadreContenu = `
-                        <p>Vos codes d'accès (également envoyés par mail) :</p>
-                        <p>ID : <strong class="code">${data.id}</strong></p>
-                        <p>CODE : <strong class="code">${data.code}</strong></p>`;
-                }
-
                 statusDiv.innerHTML = `
                     <div class="bloc succes">
                         <h2>✨ Demande transmise !</h2>
                         <div class="cadre">
-                            ${cadreContenu}
+                            <p class="grand">Un e-mail de confirmation vient de vous être envoyé. Votre réponse arrivera par e-mail.</p>
                         </div>
                         <p class="spam">⚠️ PENSEZ À VÉRIFIER VOS SPAMS ! Nos emails s'y glissent souvent.</p>
-                        <div class="actions"><a class="bouton" href="Suivi.html">Accéder à la page de suivi</a></div>
+                        <div class="actions"><a class="bouton" href="index.html">Retour à l'accueil</a></div>
                     </div>`;
                 statusDiv.scrollIntoView({ block: 'start' });
             } else {
