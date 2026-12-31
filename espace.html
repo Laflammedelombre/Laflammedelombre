@@ -252,6 +252,16 @@
         .q { background:#2b2233; border-left:4px solid #b79cff; }
         .r { background:#33220f; border-left:4px solid #e9b85f; }
         .petit { font-size:.85rem; color:var(--brume); }
+        .onglets { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:12px 0 18px; }
+        .onglets button { min-height:44px; padding:8px 18px; border-radius:30px; border:1px solid var(--or); background:transparent; color:var(--or-clair); font:600 .95rem Inter,Arial,sans-serif; cursor:pointer; }
+        .onglets button.actif { background:linear-gradient(135deg,#f6dca6,#d9ae62 45%,#e0662f); color:#1c0f17; border-color:transparent; }
+        #vChat, #vRdv { max-width:600px; margin:0 auto; }
+        .fil { height:45vh; overflow-y:auto; display:flex; flex-direction:column; gap:8px; margin:10px 0; }
+        .bulle { max-width:85%; padding:8px 12px; border-radius:14px; white-space:pre-wrap; overflow-wrap:anywhere; }
+        .bulle small { color:var(--brume); }
+        .bulle.lui { align-self:flex-start; background:#33220f; } .bulle.moi { align-self:flex-end; background:#2b2233; }
+        .rassure { margin-top:18px; padding:14px 16px; border:1px solid rgba(217,174,98,.45); border-radius:14px; background:rgba(217,174,98,.08); font-size:.9rem; text-align:left; }
+        .rassure ul { margin:8px 0 0; padding-left:18px; } .rassure li { margin:6px 0; }
         #message { max-width:600px; margin:14px auto; text-align:center; color:#ffb199; min-height:1.4em; }
         [hidden] { display:none !important; }
     </style>
@@ -270,6 +280,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <a href="index.html">Accueil</a>
             <a href="about.html">À propos</a>
             <a href="form.html">Question gratuite</a>
+            <a href="espace.html" aria-current="page">Mon espace</a>
             <a href="carte.html">Carte du jour</a>
             <a href="Suivi.html">Suivi</a>
             <a href="avis.html">Avis</a>
@@ -311,19 +322,54 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 <input type="text" id="nom" name="nom" maxlength="40">
                 <label class="champ" for="naissance">Date de naissance</label>
                 <input type="date" id="naissance" name="naissance" required>
+                <div class="rassure">
+                    <strong>🔒 Vos confidences restent entre nous</strong>
+                    <ul>
+                        <li>Vos informations et vos questions servent <b>uniquement à Jimmy</b>, pour vos tirages.</li>
+                        <li>Elles ne sont <b>jamais vendues, partagées ni publiées</b>.</li>
+                        <li>Elles sont conservées dans un <b>espace privé</b> (hébergé chez Google), auquel seul Jimmy a accès.</li>
+                        <li>Sur simple demande, <b>elles sont supprimées</b>.</li>
+                    </ul>
+                </div>
                 <label class="case"><input type="checkbox" id="accord" required> J'accepte que ces informations et mes questions soient enregistrées pour réaliser mes tirages. Je peux demander leur suppression à tout moment.</label>
                 <button class="bouton principal large">Créer mon espace</button>
             </form>
 
             <section id="espace" hidden>
+                <h2 id="bonjour" style="text-align:center"></h2>
+                <nav class="onglets" aria-label="Mon espace">
+                    <button type="button" data-vue="vTirages" class="actif">Mes tirages</button>
+                    <button type="button" data-vue="vChat">Discuter</button>
+                    <button type="button" data-vue="vRdv">Rendez-vous</button>
+                </nav>
+                <div id="vChat" class="bloc form-avis" hidden>
+                    <p id="presence"></p>
+                    <div id="fil" class="fil"></div>
+                    <p class="petit">⏳ Vos messages mettent quelques secondes à arriver de l'autre côté. Pas besoin de les renvoyer.</p>
+                    <form id="fMessage">
+                        <textarea id="texte" required maxlength="1000" aria-label="Votre message" placeholder="Votre message…"></textarea>
+                        <button class="bouton principal large">Envoyer</button>
+                    </form>
+                </div>
+                <div id="vRdv" class="bloc form-avis" hidden>
+                    <p>Les rendez-vous sont des <strong>discussions écrites en direct</strong>. Les heures sont celles de Paris.</p>
+                    <div id="prochains"></div>
+                    <div id="creneaux"></div>
+                    <form id="fRdv">
+                        <label class="champ" for="mot">Un mot (facultatif)</label>
+                        <input type="text" id="mot" maxlength="300">
+                        <button class="bouton principal large">Demander une dispo pour un live chat</button>
+                    </form>
+                </div>
+                <div id="vTirages">
                 <form id="fQuestion" class="bloc form-avis">
-                    <h2 id="bonjour"></h2>
                     <label class="champ" for="question">Posez une nouvelle question</label>
                     <textarea id="question" required maxlength="3000"></textarea>
                     <button class="bouton principal large">Envoyer ma question</button>
                     <p class="petit">La réponse arrive par e-mail et reste visible ici.</p>
                 </form>
                 <div id="tirages"></div>
+                </div>
                 <p style="text-align:center">
                     <button type="button" class="lien" id="actualiser">Actualiser</button>
                     <button type="button" class="lien" id="sortir">Me déconnecter</button>
@@ -405,12 +451,66 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 var q = bloc(a, 'div', 'echange q');
                 bloc(q, 'strong', '', 'Votre question');
                 bloc(q, 'div', 'texte', t.question);
+                if (t.motif) {
+                    var mo = bloc(a, 'div', 'echange r');
+                    bloc(mo, 'strong', '', 'Motif de l\'annulation');
+                    bloc(mo, 'div', 'texte', t.motif);
+                }
                 if (!t.reponse) return;
                 var rep = bloc(a, 'div', 'echange r');
-                bloc(rep, 'strong', '', 'Ma réponse');
+                bloc(rep, 'strong', '', 'La réponse de Jimmy');
                 bloc(rep, 'div', 'texte', t.reponse);
             });
         }
+        var vue = 'vTirages', occupe = false;
+        function voir(v) {
+            vue = v;
+            ['vTirages', 'vChat', 'vRdv'].forEach(function (x) { el(x).hidden = x !== v; });
+            document.querySelectorAll('.onglets button').forEach(function (b) { b.className = b.dataset.vue === v ? 'actif' : ''; });
+            message('');
+            if (v !== 'vTirages') direct();
+        }
+        document.querySelectorAll('.onglets button').forEach(function (b) { b.onclick = function () { voir(b.dataset.vue); }; });
+        function quandFr(q) { return q.slice(8, 10) + '/' + q.slice(5, 7) + '/' + q.slice(0, 4) + ' à ' + q.slice(11, 16); }
+        function montrerDirect(r) {
+            el('presence').textContent = r.enLigne ? '🟢 Jimmy est en ligne' : '⚪ Jimmy est hors ligne : il lira votre message plus tard';
+            var f = el('fil'), n = f.childElementCount;
+            f.textContent = '';
+            r.messages.forEach(function (m) {
+                var b = bloc(f, 'div', 'bulle ' + (m.de === 'jimmy' ? 'lui' : 'moi'));
+                bloc(b, 'div', 'texte', m.texte);
+                bloc(b, 'small', '', (m.de === 'jimmy' ? 'Jimmy · ' : '') + new Date(m.ms).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }));
+            });
+            if (f.childElementCount !== n) f.scrollTop = f.scrollHeight;
+            var p = el('prochains'), c = el('creneaux');
+            p.textContent = '';
+            c.textContent = '';
+            r.rdv.prochains.forEach(function (q) { bloc(p, 'div', 'echange r', '📅 Rendez-vous confirmé le ' + quandFr(q)); });
+            if (r.rdv.etat === 'demande') bloc(c, 'div', 'echange q', '⏳ Demande envoyée. Les créneaux proposés apparaîtront ici.');
+            if (r.rdv.creneaux.length) bloc(c, 'p', '', 'Choisissez un créneau :');
+            r.rdv.creneaux.forEach(function (q) {
+                var b = bloc(c, 'button', 'bouton large', quandFr(q));
+                b.type = 'button';
+                b.onclick = function () { appeler({ action: 'choisirRdv', jeton: jeton, creneau: q }, b, function (x) { montrerDirect(x); message('Rendez-vous confirmé ✨'); }); };
+            });
+            el('fRdv').hidden = r.rdv.etat === 'demande' || r.rdv.etat === 'propose' && r.rdv.creneaux.length > 0;
+        }
+        // Actualisation discrète, seulement quand la page est visible
+        function direct() {
+            if (occupe || !jeton || el('espace').hidden || vue === 'vTirages' || document.hidden) return;
+            occupe = true;
+            fetch(API, { method: 'POST', body: new URLSearchParams({ action: 'chat', jeton: jeton }) })
+                .then(function (r) { return r.json(); })
+                .then(function (r) { occupe = false; if (r.expire) { garder(''); ecran('fEmail'); } else if (r.ok) montrerDirect(r); })
+                .catch(function () { occupe = false; });
+        }
+        setInterval(direct, 5000);
+        sur('fMessage', function (f, b) {
+            appeler({ action: 'message', jeton: jeton, texte: el('texte').value }, b, function (r) { f.reset(); montrerDirect(r); });
+        });
+        sur('fRdv', function (f, b) {
+            appeler({ action: 'demanderRdv', jeton: jeton, mot: el('mot').value }, b, function (r) { f.reset(); montrerDirect(r); });
+        });
         function charger() { appeler({ action: 'moi', jeton: jeton }, null, montrer); }
         function sur(id, fn) { el(id).addEventListener('submit', function (e) { e.preventDefault(); fn(e.target, e.target.querySelector('button')); }); }
 
@@ -437,7 +537,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         });
         el('recommencer').onclick = function () { message(''); ecran('fEmail'); };
         el('actualiser').onclick = charger;
-        el('sortir').onclick = function () { var j = jeton; garder(''); el('tirages').textContent = ''; ecran('fEmail'); appeler({ action: 'deconnexion', jeton: j }, null, function () {}); };
+        el('sortir').onclick = function () { var j = jeton; garder(''); el('tirages').textContent = ''; el('fil').textContent = ''; el('prochains').textContent = ''; el('creneaux').textContent = ''; voir('vTirages'); ecran('fEmail'); appeler({ action: 'deconnexion', jeton: j }, null, function () {}); };
         el('supprimer').onclick = function () {
             if (!confirm('Supprimer votre compte ? Pour effacer aussi vos questions, écrivez-moi.')) return;
             appeler({ action: 'supprimer', jeton: jeton }, this, function () { garder(''); ecran('fEmail'); message('Votre compte est supprimé.'); });
