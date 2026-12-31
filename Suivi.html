@@ -400,6 +400,14 @@
                     badge.innerText = "Tirage Terminé"; badge.style.background = "#28a745";
                     document.getElementById('resReponse').innerHTML = data.reponse.replace(/\n/g, '<br>');
                     document.getElementById('feedbackForm').style.display = "block";
+                } else if (/annul/i.test(data.statut)) {
+                    badge.innerText = "Demande annulée"; badge.style.background = "#8b3a3a";
+                    document.getElementById('feedbackForm').style.display = "none";
+                    document.getElementById('resReponse').innerHTML = "<i>Cette demande a été annulée. Une question ? Contactez-moi.</i>";
+                } else if (data.statut === "EN_ATTENTE") {
+                    badge.innerText = "En attente"; badge.style.background = "#6b55a3";
+                    document.getElementById('feedbackForm').style.display = "none";
+                    document.getElementById('resReponse').innerHTML = "<i>Votre demande est en attente, je reviens vers vous.</i>";
                 } else {
                     badge.innerText = "En cours"; badge.style.background = "#f39c12";
                     document.getElementById('feedbackForm').style.display = "none";
