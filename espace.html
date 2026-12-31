@@ -518,6 +518,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             r.rdv.prochains.forEach(function (q) { bloc(p, 'div', 'echange r', '📅 Rendez-vous confirmé le ' + quandFr(q)); });
             if (r.rdv.etat === 'demande') bloc(c, 'div', 'echange q', '⏳ Demande envoyée. Les créneaux proposés apparaîtront ici.');
             if (r.rdv.creneaux.length) bloc(c, 'p', '', 'Choisissez un créneau :');
+            else if (r.rdv.etat === 'propose') bloc(c, 'div', 'echange q', 'Les créneaux proposés sont passés. Vous pouvez demander une nouvelle dispo.');
+            else if (r.rdv.etat !== 'demande' && !r.rdv.prochains.length) bloc(c, 'div', 'echange q', 'Aucun créneau proposé pour le moment.');
             r.rdv.creneaux.forEach(function (q) {
                 var b = bloc(c, 'button', '', '📅 ' + quandFr(q));
                 b.type = 'button';
