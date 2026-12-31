@@ -298,7 +298,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
             <ol class="etapes">
                 <li><div><strong>Vous posez votre question</strong><span>Avec le formulaire du site, ou depuis votre espace personnel.</span></div></li>
                 <li><div><strong>Je tire les cartes</strong><span>Une lecture intuitive et personnelle, loin des interprétations figées.</span></div></li>
-                <li><div><strong>Vous recevez votre réponse</strong><span>Par e-mail, ou sur le site avec votre code et votre ID. Le don est libre, sans aucune obligation.</span></div></li>
+                <li><div><strong>Vous recevez votre réponse</strong><span>Par e-mail sans inscription, ou dans votre espace personnel si vous vous inscrivez. Le don est libre, sans aucune obligation.</span></div></li>
             </ol>
         </main>
 
@@ -309,7 +309,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     (function () {
         document.getElementById('annee').textContent = new Date().getFullYear();
 
-        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbztfW-KIDw1PECfBGg3xDWWoGTQc3El7lIffA2joKxbVEP5FGUIciROEM9zUpLZNOr8/exec';
+        const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwZ8yIvbJRPW4w1c9H_BRLA8IZXXw8ax78S-zX4Y4T3SuC7KQRvGyL5_rklx6OV6UZMqw/exec?action=message';
         const postit = document.getElementById('postit');
         const defaultMessage = "Pas d'info particulière actuellement.";
 
@@ -319,7 +319,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
                 return response.text();
             })
             .then(data => {
-                postit.textContent = data.trim() || defaultMessage;
+                data = data.trim();
+                postit.textContent = data && data.charAt(0) !== '{' && data.charAt(0) !== '<' ? data : defaultMessage;
             })
             .catch(error => {
                 console.error('Erreur lors du chargement du message dynamique:', error);
